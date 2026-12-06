@@ -18,6 +18,20 @@ os campos das matérias que o declaram.
 conferências completas por questão. Conferir com item vazio não conta como tentativa; voltar,
 recarregar e salto administrativo não incrementam a contagem.
 
+## Partes pedagógicas na mesma questão
+
+A revisão pode declarar `partes` em questões de campos, opções ou tipo misto. Cada parte descreve
+uma sequência contígua com `quantidade`, `titulo` e, opcionalmente, `instrucao`, `apoio`, `imagem`,
+`imagemAlt` e `contexto`. As quantidades devem cobrir todos os itens na ordem original. Uma
+declaração que não cobre todos os itens conserva a apresentação contínua. As partes são
+apresentação: os controles mantêm os mesmos índices, respostas, teclas, tipos e pontuação.
+A frase em `contexto` permanece próxima aos itens, inclusive durante a rolagem.
+
+O estudo opcional `estudoAposAcerto` aceita `titulo`, `texto` e `cartoes` com título, descrição e
+imagem local. Ele usa um painel expansível disponível após o acerto e na restauração de questão
+já corrigida. Editar a resposta volta a ocultar o estudo até nova conferência correta. O painel não
+cria questão, pontos, registro de resposta ou bloqueio de navegação.
+
 ## Campos e ditados
 
 Campos simples usam `pergunta` para o texto do rótulo e do contexto da resposta. O motor não

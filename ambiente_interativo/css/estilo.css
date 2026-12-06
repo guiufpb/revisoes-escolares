@@ -1715,6 +1715,102 @@ footer {
   gap: 16px;
 }
 
+/* Partes opt-in dos questionários, com apoio junto aos campos correspondentes. */
+.parte-gramatica {
+  grid-column: 1 / -1;
+  min-width: 0;
+  margin: 0 0 24px;
+  padding: clamp(12px, 2vw, 24px);
+  border: 1px solid #c5d6e5;
+  border-radius: 18px;
+  background: #f7fbff;
+}
+
+.cabecalho-parte-gramatica {
+  display: grid;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.cabecalho-parte-gramatica h2,
+.texto-parte-gramatica {
+  margin: 0;
+  color: #244364;
+}
+
+.cabecalho-parte-gramatica h2 {
+  font-size: clamp(1.2rem, 2vw, 1.65rem);
+}
+
+.texto-parte-gramatica {
+  white-space: pre-line;
+}
+
+.cabecalho-parte-gramatica img {
+  width: min(100%, 380px);
+  height: auto;
+}
+
+.etapa-mariana.etapa-com-contexto-fixo {
+  overflow: clip;
+}
+
+.contexto-parte-gramatica {
+  position: sticky;
+  z-index: 2;
+  top: 164px;
+  margin: 0 0 12px;
+  padding: 10px 14px;
+  border-left: 4px solid #568ab6;
+  border-radius: 8px;
+  background: #e9f4ff;
+  color: #244364;
+  font-weight: 700;
+}
+
+.estudo-gramatica {
+  margin-top: 24px;
+  padding: clamp(12px, 2vw, 24px);
+  border: 1px solid #b3cfba;
+  border-radius: 18px;
+  background: #f2fbf1;
+  color: #244364;
+}
+
+.estudo-gramatica summary {
+  min-height: 44px;
+  padding-block: 8px;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.grade-estudo-gramatica {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  gap: 16px;
+  padding: 0;
+  list-style: none;
+}
+
+.grade-estudo-gramatica li {
+  display: grid;
+  align-content: start;
+  gap: 4px;
+  padding: 12px;
+  border-radius: 14px;
+  background: #fff;
+}
+
+.grade-estudo-gramatica img {
+  width: 100%;
+  height: 112px;
+  object-fit: contain;
+}
+
+.grade-estudo-gramatica strong {
+  font-size: 1.2rem;
+}
+
 /* Somente cenas optantes: a escolha extensa cabe no campo nativo em telas estreitas. */
 [data-math-subitens],
 [data-math-subitens] .cartao-associacao,

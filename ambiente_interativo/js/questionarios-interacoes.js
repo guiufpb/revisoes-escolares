@@ -46,113 +46,30 @@
     });
   }
 
-  function montarMisto(item, respostas, escapar) {
-    return item.itens
-      .map(function (subitem, indice) {
-        if (subitem.tipo === 'selecao') {
-          var marcadas = Array.isArray(respostas[indice]) ? respostas[indice] : [];
-          return (
-            '<fieldset class="questao-mariana" data-item-gramatica="' +
-            indice +
-            '"><legend>' +
-            escapar(subitem.pergunta) +
-            '</legend><p>Marque todas as corretas. Clique novamente para desmarcar.</p><div class="opcoes-mariana">' +
-            subitem.opcoes
-              .map(function (opcao, opcaoIndice) {
-                var selecionada = marcadas.indexOf(opcao) >= 0;
-                return (
-                  '<button type="button" class="opcao-mariana' +
-                  (selecionada ? ' selecionada' : '') +
-                  '" data-opcao-gramatica data-selecao-misto="' +
-                  indice +
-                  ':' +
-                  opcaoIndice +
-                  '" aria-pressed="' +
-                  selecionada +
-                  '"><span aria-hidden="true">' +
-                  (selecionada ? '✓ ' : '□ ') +
-                  '</span>' +
-                  escapar(opcao) +
-                  '</button>'
-                );
-              })
-              .join('') +
-            '</div></fieldset>'
-          );
-        }
-        if (subitem.tipo === 'ordenacao') {
-          var ordem = Array.isArray(respostas[indice]) ? respostas[indice] : [];
-          return (
-            '<div class="ordem-questionario questao-mariana" data-item-gramatica="' +
-            indice +
-            '"><p class="titulo-subquestao">' +
-            escapar(subitem.pergunta) +
-            '</p><p>Escolha um cartão para a próxima posição. Clique no cartão colocado para retirá-lo.</p>' +
-            '<ol aria-label="' +
-            escapar(subitem.rotuloOrdem || 'Sequência ordenada') +
-            '">' +
-            subitem.respostas
-              .map(function (_resposta, posicao) {
-                return (
-                  '<li>' +
-                  (ordem[posicao]
-                    ? '<button class="botao-secundario" type="button" data-opcao-gramatica data-retirar-ordem-misto="' +
-                      indice +
-                      ':' +
-                      posicao +
-                      '" aria-pressed="true" aria-label="Retirar da posição ' +
-                      (posicao + 1) +
-                      ': ' +
-                      escapar(ordem[posicao]) +
-                      '">' +
-                      escapar(ordem[posicao]) +
-                      ' · Retirar</button>'
-                    : '<span>Posição ' + (posicao + 1) + ' — escolha um cartão</span>') +
-                  '</li>'
-                );
-              })
-              .join('') +
-            '</ol><div class="opcoes-mariana" aria-label="Cartões disponíveis">' +
-            subitem.cartoes
-              .map(function (cartao, cartaoIndice) {
-                return (
-                  '<button class="opcao-mariana" type="button" data-colocar-ordem-misto="' +
-                  indice +
-                  ':' +
-                  cartaoIndice +
-                  '"' +
-                  (ordem.indexOf(cartao) >= 0 ? ' disabled' : '') +
-                  '>' +
-                  escapar(cartao) +
-                  '</button>'
-                );
-              })
-              .join('') +
-            '</div><button class="botao-secundario" type="button" data-limpar-ordem-misto="' +
-            indice +
-            '">Limpar sequência</button></div>'
-          );
-        }
+  function montarMisto(item, respostas, escapar, agrupar) {
+    var itens = item.itens.map(function (subitem, indice) {
+      if (subitem.tipo === 'selecao') {
+        var marcadas = Array.isArray(respostas[indice]) ? respostas[indice] : [];
         return (
           '<fieldset class="questao-mariana" data-item-gramatica="' +
           indice +
           '"><legend>' +
           escapar(subitem.pergunta) +
-          '</legend><div class="opcoes-mariana">' +
+          '</legend><p>Marque todas as corretas. Clique novamente para desmarcar.</p><div class="opcoes-mariana">' +
           subitem.opcoes
             .map(function (opcao, opcaoIndice) {
-              var selecionada = respostas[indice] === opcao;
+              var selecionada = marcadas.indexOf(opcao) >= 0;
               return (
                 '<button type="button" class="opcao-mariana' +
                 (selecionada ? ' selecionada' : '') +
-                '" data-opcao-gramatica data-opcao-misto="' +
+                '" data-opcao-gramatica data-selecao-misto="' +
                 indice +
                 ':' +
                 opcaoIndice +
                 '" aria-pressed="' +
                 selecionada +
                 '"><span aria-hidden="true">' +
-                (selecionada ? '✓ ' : '○ ') +
+                (selecionada ? '✓ ' : '□ ') +
                 '</span>' +
                 escapar(opcao) +
                 '</button>'
@@ -161,12 +78,94 @@
             .join('') +
           '</div></fieldset>'
         );
-      })
-      .join('');
+      }
+      if (subitem.tipo === 'ordenacao') {
+        var ordem = Array.isArray(respostas[indice]) ? respostas[indice] : [];
+        return (
+          '<div class="ordem-questionario questao-mariana" data-item-gramatica="' +
+          indice +
+          '"><p class="titulo-subquestao">' +
+          escapar(subitem.pergunta) +
+          '</p><p>Escolha um cartão para a próxima posição. Clique no cartão colocado para retirá-lo.</p>' +
+          '<ol aria-label="' +
+          escapar(subitem.rotuloOrdem || 'Sequência ordenada') +
+          '">' +
+          subitem.respostas
+            .map(function (_resposta, posicao) {
+              return (
+                '<li>' +
+                (ordem[posicao]
+                  ? '<button class="botao-secundario" type="button" data-opcao-gramatica data-retirar-ordem-misto="' +
+                    indice +
+                    ':' +
+                    posicao +
+                    '" aria-pressed="true" aria-label="Retirar da posição ' +
+                    (posicao + 1) +
+                    ': ' +
+                    escapar(ordem[posicao]) +
+                    '">' +
+                    escapar(ordem[posicao]) +
+                    ' · Retirar</button>'
+                  : '<span>Posição ' + (posicao + 1) + ' — escolha um cartão</span>') +
+                '</li>'
+              );
+            })
+            .join('') +
+          '</ol><div class="opcoes-mariana" aria-label="Cartões disponíveis">' +
+          subitem.cartoes
+            .map(function (cartao, cartaoIndice) {
+              return (
+                '<button class="opcao-mariana" type="button" data-colocar-ordem-misto="' +
+                indice +
+                ':' +
+                cartaoIndice +
+                '"' +
+                (ordem.indexOf(cartao) >= 0 ? ' disabled' : '') +
+                '>' +
+                escapar(cartao) +
+                '</button>'
+              );
+            })
+            .join('') +
+          '</div><button class="botao-secundario" type="button" data-limpar-ordem-misto="' +
+          indice +
+          '">Limpar sequência</button></div>'
+        );
+      }
+      return (
+        '<fieldset class="questao-mariana" data-item-gramatica="' +
+        indice +
+        '"><legend>' +
+        escapar(subitem.pergunta) +
+        '</legend><div class="opcoes-mariana">' +
+        subitem.opcoes
+          .map(function (opcao, opcaoIndice) {
+            var selecionada = respostas[indice] === opcao;
+            return (
+              '<button type="button" class="opcao-mariana' +
+              (selecionada ? ' selecionada' : '') +
+              '" data-opcao-gramatica data-opcao-misto="' +
+              indice +
+              ':' +
+              opcaoIndice +
+              '" aria-pressed="' +
+              selecionada +
+              '"><span aria-hidden="true">' +
+              (selecionada ? '✓ ' : '○ ') +
+              '</span>' +
+              escapar(opcao) +
+              '</button>'
+            );
+          })
+          .join('') +
+        '</div></fieldset>'
+      );
+    });
+    return agrupar ? agrupar(itens) : itens.join('');
   }
 
-  function montar(item, respostas, escapar) {
-    if (item.tipo === 'misto') return montarMisto(item, respostas, escapar);
+  function montar(item, respostas, escapar, agrupar) {
+    if (item.tipo === 'misto') return montarMisto(item, respostas, escapar, agrupar);
     if (item.tipo === 'selecao') {
       var marcadas = Array.isArray(respostas[0]) ? respostas[0] : [];
       return (
@@ -236,7 +235,7 @@
     );
   }
 
-  function configurarMisto(area, item, obter, salvar, escapar) {
+  function configurarMisto(area, item, obter, salvar, escapar, agrupar) {
     area.addEventListener('click', function (evento) {
       var botao = evento.target.closest('button');
       if (!botao || !area.contains(botao)) return;
@@ -292,16 +291,16 @@
         foco = '[data-colocar-ordem-misto^="' + indice + ':"]';
       } else return;
       salvar(respostas);
-      area.innerHTML = montarMisto(item, respostas, escapar);
+      area.innerHTML = montarMisto(item, respostas, escapar, agrupar);
       var alvo = area.querySelector(foco);
       if (alvo) alvo.focus();
     });
   }
 
-  function configurar(conteudo, item, obter, salvar, escapar) {
+  function configurar(conteudo, item, obter, salvar, escapar, agrupar) {
     var area = conteudo.querySelector('[data-interacao-questionario]');
     if (item.tipo === 'misto') {
-      configurarMisto(area, item, obter, salvar, escapar);
+      configurarMisto(area, item, obter, salvar, escapar, agrupar);
       return;
     }
     area.addEventListener('click', function (evento) {
