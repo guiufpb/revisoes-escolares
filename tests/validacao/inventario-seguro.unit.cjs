@@ -15,6 +15,9 @@ function fixture() {
   const git = (...args) =>
     execFileSync('git', ['-C', root, ...args], { encoding: 'utf8', windowsHide: true });
   git('init', '--quiet');
+  // O commit não deve iniciar manutenção assíncrona durante os snapshots de .git.
+  git('config', '--local', 'maintenance.auto', 'false');
+  git('config', '--local', 'gc.auto', '0');
   git('config', 'user.name', 'Fixture');
   git('config', 'user.email', 'fixture@example.invalid');
   git('config', 'core.autocrlf', 'false');
