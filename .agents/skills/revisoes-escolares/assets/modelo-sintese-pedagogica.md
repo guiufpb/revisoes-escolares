@@ -127,6 +127,7 @@ Preencha este bloco somente para Ingles.
 - Controlador/tipo declarativo provavel:
 - Mudanca compartilhada necessaria? Justificativa:
 - Assets pedagogicos necessarios:
+- Agrupamento ou estudo após acerto necessários? Recursos existentes consultados em QUESTIONARIOS_E_INTERACOES.md e justificativa de uso ou de não aplicação:
 
 ## Gate pedagogico antes do Markdown
 
@@ -152,6 +153,13 @@ Registre PASS/FAIL e corrija qualquer falha antes da implementacao:
 - [ ] Historias, dialogos, cenas e informacoes visuais cobrados aparecem antes da avaliacao ou no proprio enunciado.
 - [ ] Em Ingles, quando aplicavel, o fluxo de estudo, compreensao e consolidacao foi explicitamente definido.
 - [ ] A revisao e autossuficiente.
+- [ ] QUALIDADE_DAS_QUESTOES.md foi consultado no planejamento e na auditoria, independentemente da matéria; os critérios de transição e organização do gate foram conferidos.
+
+Evidências de clareza, separação dos objetivos, proximidade das instruções, ensino antes da
+cobrança quando necessário, apoio agrupado e disponível, exemplos distintos das respostas,
+imagens legíveis, autonomia e uso pedagógico do Desktop Amplo:
+
+- Registrar a conferência segundo [o gate da referência pedagógica](../references/pedagogia-e-cobertura.md#gate-pedagogico-antes-do-markdown), indicando os itens não aplicáveis.
 
 Resultado do gate: PASS / FAIL
 

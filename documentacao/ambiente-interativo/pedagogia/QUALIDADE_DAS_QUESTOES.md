@@ -21,6 +21,20 @@ discriminar, comparar, aplicar, corrigir ou interpretar. Evite pedir a mesma seq
 resolver o item apenas copiando letras visíveis. O apoio “Leia para aprender” deve ensinar a regra
 geral sem entregar a resposta específica do item.
 
+## Transições entre subquestões
+
+Cada mudança significativa de objetivo pedagógico dentro de uma questão deve ter um enunciado
+próprio, imediatamente antes dos exercícios correspondentes. Use um título, uma explicação, um
+exemplo ou uma dica quando necessário. Agrupe perguntas que consultam a mesma frase, texto ou
+imagem e mantenha esse apoio disponível durante a resolução. Os exemplos devem ser diferentes
+das respostas avaliadas.
+
+Aplique esta regra a todas as matérias. Escreva instruções que a criança consiga seguir sem
+intervenção constante de um adulto. Use imagens que ajudem a resolver a tarefa e confira sua
+legibilidade no tamanho em que aparecerão. Desktop Amplo deve aproximar os apoios dos itens
+correspondentes e organizar a leitura, com rolagem vertical quando necessária. Use a validação
+humana para detectar confusões e transições que os testes automatizados não medem.
+
 ## Alternativas e gabarito
 
 As posições corretas têm distribuição determinística, irregular e reproduzível. Elas não mudam a
