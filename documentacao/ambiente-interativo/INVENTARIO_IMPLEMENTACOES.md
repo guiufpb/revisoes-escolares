@@ -1,5 +1,114 @@
 # Inventário de implementações do projeto
 
+## Contenção de concorrência Node — 06/12/2026
+
+- Incorporada somente a opção `--test-concurrency=4` em `test:validacao`, reutilizando
+  VAL.LAB.3d/3e/4a/4b/4e. A preparação de `npm test`, da CI e do executor seletivo usa
+  esse comando central. Procedência e limites em `infraestrutura/TESTES_E_VALIDACAO_REAL.md`.
+- Única global do novo snapshot: saída 0, 1811/1811 Node (185,219 s) e 864/864 Playwright
+  (3325,680 s), total de 2675 aprovações em 3521,478 s, das 03h04 às 04h03 (Fortaleza).
+  Zero falhas, retries, skips, flaky, cancelamentos, timeouts ou casos não executados.
+- Amostrador existente da VAL.LAB.4e, sem alterações: 1749 amostras, zero erros de coleta;
+  máximo observado de quatro arquivos Node, 18 processos Chromium, CPU do host de 54,42%
+  e RAM livre mínima de 5,86 GiB. São picos amostrados, não prova definitiva da causa dos Web Locks.
+- Build, formatação, lint, manifesto e diff aprovados. As entradas conservaram caminhos e
+  hashes durante todo o comando; o reporter confirmou fontes e artefatos estáveis durante
+  o Playwright. A diferença do fingerprint agregado pré/pós decorre apenas de oito novos
+  caminhos de evidência sem papel classificado. Nenhum pin ou atestação foi atualizado.
+- Evidência: `tmp/validacao/2026-12-06T06-07-41-217Z-348d704a-b93a-4701-9cbf-d3fb6a68fef3/run.json`
+  e `output/contencao-node-20261206-01/RESUMO.json`. Revisões, refinamento, skills e progresso
+  preservados; nenhuma integração de outras mudanças do LAB ou sincronização entre cópias.
+
+## Mariana — Aventuras com as palavras (dezembro de 2026)
+
+- Revisão de Português e Gramática para o 2º ano, com 30 questões e 30 pontos. A abertura combina
+  interpretação de dois textos com vocabulário e Gramática. A trilha desenvolve sinônimos,
+  antônimos, substantivos comuns e próprios, gênero, número, coletivos, adjetivos e ditados.
+- ID: `mariana-gramatica-portugues-revisao-dezembro-2026`. Chave principal:
+  `revisoesEscolares.mariana.gramatica.portuguesRevisaoDezembro2026.v1`. Sessão auxiliar:
+  `revisoesEscolares.mariana.gramatica.portuguesRevisaoDezembro2026.responsavel.v1`.
+- Conteúdo em `ambiente_interativo/revisoes/mariana/gramatica-portugues-revisao-dezembro-2026.js`. O cartão é exclusivo da Mariana. Reutiliza Questionários, Desktop
+  Amplo, Modo Responsável, ditado pt-BR, campos, opções reversíveis, seleção múltipla, ordenação
+  e correção com progresso persistente. O gabarito dos ditados aparece após o acerto.
+- As 25 ilustrações SVG em `assets/gramatica-aventuras-dezembro/` incluem cenas dos textos,
+  parque numerado, códigos, quantidades, coletivos, tirinha e capa. Os textos dos quadros e
+  da capa estão também em texto acessível. As figuras das palavras escondidas aparecem na Q14.
+  No refinamento de 06/12, o catálogo de coletivos passou a ser oferecido após o acerto da Q22.
+- As primeiras cinco questões mantêm as duas partes identificadas pelo enunciado no mesmo passo.
+  Nos itens que combinam escolha com interpretação ou ordenação, usam-se opções ou seleções.
+  Nos que exigem digitação, o apoio pode apresentar um banco fechado de palavras.
+- Validação de 02/12/2026: build, formatação, lint, manifesto e diff aprovados. O gabarito
+  independente completou 30/30 com persistência da conclusão. Seis casos da revisão da Alice
+  passaram. Na primeira rodada, cinco dos seis casos novos passaram; a asserção assíncrona do
+  teste de isolamento foi corrigida e esse caso passou na reexecução, preservando um progresso
+  efetivamente salvo de Alice. Teste: `tests/gramatica-mariana-portugues-revisao-dezembro-2026.spec.js`.
+- Global concluída em 02/12/2026: `npm test` com saída 0, 1811/1811 Node e 862/862 Playwright
+  aprovados (57,6 minutos). Reporter passed/complete:true, zero falhas, retries, skips,
+  interrupções, timeouts ou testes não executados. Fontes e artefatos estáveis durante a execução.
+  Evidência: `tmp/validacao/2026-12-02T17-59-29-671Z-de0e245f-9ed8-459e-9157-2a661effe53c/run.json`.
+- O executor seletivo recusou o lote local. Suíte global aprovada conforme os gatilhos de
+  integração. Disponibilidade da cópia do atalho conferida em 5173 com o cartão, 30 questões,
+  Desktop Amplo e sessões Mariana e Responsável. Audição real e validação infantil pendentes.
+
+### Refinamento após uso com Mariana — 06/12/2026
+
+- A validação humana relatou dificuldade de transição entre tarefas, enunciados vagos de
+  dicionário e miniatura do catálogo ilegível. A auditoria cobriu as 30 questões.
+- Agrupamento opcional em Q1–6, Q9, Q11–12, Q14–20, Q22 e Q24–28. Q29–30
+  ligam os ditados a gênero, número e concordância no feedback. Q16 mantém um campo que
+  aceita A maiúsculo ou minúsculo. Q19 separa classificação, artigos e consulta. Q22
+  agrupa singular, minidicionário e análise com a frase fixa acima das três perguntas.
+- Nove SVGs novos: gênero, artigos, minidicionário, meninos com mochilas, adjetivos e quatro
+  grupos do catálogo. O painel de estudo tem 17 cartões, 13 com ilustrações reutilizadas.
+  A avaliação de coletivos em Q23–24 permanece sem a consulta ao catálogo.
+- O controlador passou a renderizar partes e estudo pós-acerto quando declarados. A comparação
+  estrutural preservou 30 IDs, 241 posições avaliativas, tipos, respostas aceitas, opções,
+  cartões ordenáveis e duas chaves. Um estado v1 anterior foi reproduzido em teste de navegador.
+  O progresso real não foi editado, migrado nem limpo.
+- Build, formatação, lint, manifesto, diff, percurso de 30 pontos e regressão dirigida verificados.
+  A frase que saía da tela na primeira rodada passou após a correção do contêiner. Inspeção
+  em 1920 × 1080 e 390 × 844. A primeira global do refinamento terminou com 863/864
+  Playwright: a medição imediata após redimensionar capturou a geometria anterior. O teste
+  passou a aguardar a disposição efetiva dos cartões, sem reduzir as exigências de largura,
+  imagens e organização; também exige ausência de rolagem horizontal. Os 40 testes
+  direcionados passaram. Nova global exigida pelo gatilho de falha inesperada: 1809/1811
+  Node, com dois timeouts de liberação nativa em lab-journal-operacional.unit.cjs; a etapa
+  Playwright global não iniciou. Esses componentes não foram alterados nesta correção.
+  Redação e apresentação
+  disponíveis em 5173 para nova validação humana.
+
+## Alice — Notícias e desafios de Gramática (dezembro de 2026)
+
+- **Revisão da prova — dezembro de 2026**, no perfil Alice (Gramática, 1º ano).
+  São 27 questões e 27 pontos. As atividades trabalham notícia (finalidade, partes, fatos,
+  local e datas), substantivos comuns e próprios, masculino e feminino, singular e plural
+  e ditados de palavra e frase. As introduções ficam nos apoios e não pontuam.
+- Conteúdo: `ambiente_interativo/revisoes/alice/gramatica-noticias-substantivos-dezembro-2026.js`.
+  ID: `alice-gramatica-noticias-substantivos-dezembro-2026`.
+- Chave principal: `revisoesEscolares.alice.gramatica.noticiasSubstantivosDezembro2026.v1`.
+  Chave auxiliar: `revisoesEscolares.alice.gramatica.noticiasSubstantivosDezembro2026.responsavel.v1`.
+- Reutiliza Questionários, opções reversíveis, ordenação por clique/teclado, campos, Desktop
+  Amplo, Modo Responsável, persistência estrita e ditados pt-BR. As 28 ilustrações SVG locais
+  estão em `assets/gramatica-noticias-dezembro/`. Os títulos e o nome da autora das capas
+  permanecem em texto acessível.
+- A ordenação de CASA usa uma alternativa devido às letras repetidas. A cena do pato aparece
+  na questão seguinte ao código. No ditado de palavra, a classificação aparece após o acerto.
+- Teste: `tests/gramatica-alice-noticias-substantivos-dezembro-2026.spec.js`, com gabarito independente,
+  recuperação de erros, restauração, sessões, ditados, imagens e layout em 1920 × 1080 e
+  390 × 844. Uso infantil e audição da voz instalada ainda precisam de validação humana.
+
+- Validação em 01/12/2026: build, format:check, lint, manifesto e diff aprovados;
+  21/21 direcionados (6 novos e 15 da revisão equivalente), cadastro isolado 1/1;
+  `npm test` com saída 0, 1811/1811 Node e 856/856 Playwright (56,7 minutos).
+  Reporter passed/complete, zero falhas, retries, skips, interrupções ou timeouts.
+- O reporter marcou sourcesChangedDuringRun: true. A comparação dos hashes de entrada
+  identificou somente este inventário e RELATORIO_TESTE_INTERATIVO.txt, atualizados durante
+  os testes. Código, testes, manifesto, ilustrações e artefatos permaneceram estáveis.
+- Evidência: `tmp/validacao/2026-12-01T19-50-47-891Z-bfb8ba4a-60d1-4c2c-a08f-f67150f46ea0/run.json`.
+- O atalho aponta para a cópia integrada, mas a porta habitual estava ocupada pela cópia
+  anterior. A troca do servidor aguarda decisão do responsável. Disponibilidade pelo
+  servidor habitual e uso infantil ainda não confirmados. Sem commit ou publicação.
+
 ## Fechamento dos achados P2 — 13/11/2026
 
 Estado atual: global local do 3D aprovada no snapshot ANTERIOR aos reforços de testes P2.

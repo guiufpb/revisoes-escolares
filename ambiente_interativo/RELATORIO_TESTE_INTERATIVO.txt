@@ -2243,3 +2243,80 @@ VALIDAÇÃO HUMANA — MARIANA — SINGULAR E PLURAL NO COTIDIANO — 17/10/2026
 - A validação humana relatada não equivale aos testes automatizados nem a uma avaliação
   pedagógica formal externa. Nenhum print privado foi incorporado ao repositório.
 - Este registro não altera respostas, gabarito, pontuação, progresso, chave ou comportamento.
+
+IMPLEMENTAÇÃO LOCAL — ALICE — NOTÍCIAS E DESAFIOS DE GRAMÁTICA — 01/12/2026
+======================================================================
+
+- Revisão alice-gramatica-noticias-substantivos-dezembro-2026: 27 questões, 27 pontos e sessões independentes.
+- Integrada à cópia do atalho escolar. O Playwright confirmou a identidade da cópia
+  na porta de teste, e a entrada também foi verificada pelo arquivo HTML local.
+- Foram conferidos os seis cenários direcionados da atividade e os quinze da revisão
+  equivalente. O gabarito independente concluiu as 27 questões com 27 pontos.
+- Build, formatação, lint, manifesto e cadastro do ambiente aprovados. Revisão visual
+  das ilustrações e verificações de tela em 1920 × 1080 e 390 × 844.
+- O executor seletivo recusou o lote. A rota seletiva vigente não cobre esta
+  combinação de ilustrações, dados calculados, opções mistas e ordenação.
+- A síntese de voz foi simulada. Uso infantil e audição no navegador habitual pendentes.
+
+FECHAMENTO DA VALIDAÇÃO — ALICE — 01/12/2026
+- npm test: saída 0; 1811/1811 Node e 856/856 Playwright, duração Playwright 56,7 minutos.
+- Reporter passed/complete:true; zero falhas, skips, retries, interrupções e timeouts.
+- Evidência: tmp/validacao/2026-12-01T19-50-47-891Z-bfb8ba4a-60d1-4c2c-a08f-f67150f46ea0/run.json.
+- sourcesChangedDuringRun:true restrito ao inventário e a este relatório, conforme comparação
+  de todos os hashes de entrada do início e fim. Código e artefatos testados estáveis.
+- Atalho escolar aponta à cópia integrada. Troca do servidor antigo em 5173 ainda pendente
+  de decisão do responsável. Audição real e uso infantil pendentes.
+- Sem commit, push, PR ou merge.
+
+IMPLEMENTAÇÃO LOCAL — MARIANA — AVENTURAS COM AS PALAVRAS — 02/12/2026
+===================================================================
+
+- Revisão mariana-gramatica-portugues-revisao-dezembro-2026: 30 questões, 30 pontos, 25 SVGs e duas sessões independentes.
+- Build, formatação, lint, manifesto e diff aprovados. Percurso editorial independente 30/30,
+  correção e restauração, ditados simulados, opt-ins e layout 1920 × 1080 e 390 × 844 conferidos.
+- Seis casos da Alice passaram. Entre os casos novos, uma asserção do teste não aguardou a
+  leitura assíncrona de armazenamento. O teste foi corrigido e a reexecução passou com
+  comparação de progresso da Alice antes e depois da sessão da Mariana.
+- Executor seletivo recusou o lote. Validação global iniciada conforme a política do projeto.
+- Identidade da cópia escolar confirmada em 5173. Cartão, Questão 1 de 30, Desktop Amplo e
+  alternador Mariana/Responsável conferidos em contexto isolado de navegador.
+- Audição real da voz e uso infantil pendentes.
+
+FECHAMENTO DA SUÍTE GLOBAL — MARIANA — 02/12/2026
+- npm test: saída 0; 1811/1811 Node e 862/862 Playwright aprovados em 57,6 minutos.
+- Reporter passed/complete:true; zero falhas, retries, skips, interrupções, timeouts e casos não executados.
+- Fontes e artefatos estáveis entre início e fim. Nenhum erro de reporter.
+- Evidência: tmp/validacao/2026-12-02T17-59-29-671Z-de0e245f-9ed8-459e-9157-2a661effe53c/run.json.
+- Cópia oficial confirmada em 5173. Validação humana infantil e audição da voz instalada pendentes.
+- Sem commit, push, PR ou merge.
+
+REFINAMENTO APÓS VALIDAÇÃO HUMANA — MARIANA — 06/12/2026
+======================================================
+
+- Auditoria das 30 questões. Transições foram agrupadas em 22 questões e os dois ditados
+  receberam instruções de consolidação. Q16 reúne instruções e alternativas junto do campo;
+  Q19 mostra três blocos e um verbete modelo; Q22 mantém uma frase para os três itens.
+- Catálogo pós-acerto com 17 cartões, nove SVGs novos na revisão e apoio acessível em texto.
+- Pareamento antes/depois confirmou IDs, chaves e 241 posições com a mesma correção.
+  O teste com progresso v1 anterior restaurou respostas, etapa e pontuação sem migração.
+- Build, formatação, lint, manifesto e diff aprovados. Em Playwright, a primeira rodada
+  identificou perda de visibilidade da frase na rolagem. Reexecução da geometria e do
+  progresso/catalogo passou após ajuste de apresentação. Inspeção em 1920 × 1080 e 390 × 844.
+- Cópia oficial em 5173. Suíte global do refinamento iniciada. Nova validação infantil pendente.
+
+06/12/2026 — Correção da medição responsiva do catálogo de Mariana
+- Evidência anterior: global com 863/864 Playwright; captura de 390 px ainda com geometria larga logo após redimensionar.
+- Causa: medição sem espera pela atualização da geometria no Chromium; teste original passou em 10 repetições isoladas.
+- Correção restrita ao spec: espera verificável por viewport, disposição real e ausência de rolagem horizontal; preservadas as asserções de largura e imagens. Sem alteração de conteúdo, CSS, controlador ou armazenamento.
+- Build, formatação, lint, manifesto e diff aprovados; 14/14 testes Alice/Mariana e 26/26 opt-ins aprovados.
+- Inspeção visual em 390 x 844 e 1920 x 1080: 17 cartões, respectivamente uma e seis colunas, sem rolagem horizontal. Contextos isolados, sem acesso ao progresso real.
+- Nova global iniciada pelo gatilho 4 de TESTES_E_VALIDACAO_REAL.md (falha inesperada). Resultado a conferir na evidência oficial; nenhuma sincronização entre worktrees realizada.
+- Resultado da nova global: saída 1; 1809/1811 Node, dois timeouts em tests/validacao/lab-journal-operacional.unit.cjs:826 e :841, na espera de liberação nativa (3000 ms). A etapa Playwright global não iniciou. Não houve alteração nesses componentes nem redução de testes. Log preservado em output/regressao-cartoes-global-20261206.log.
+
+06/12/2026 — Reaproveitamento autorizado da contenção Node VAL.LAB
+- Alteração funcional exclusiva: test:validacao = node --test --test-concurrency=4 tests/validacao/*.unit.cjs. Sem alteração de asserções, timeouts, controladores, atividades, skills, progresso ou outras cópias.
+- Build, formatação, lint e manifesto aprovados; uma única npm test, saída 0, das 03:04:28 às 04:03:10 (Fortaleza), duração 3521,478 s.
+- Node: 1811/1811, 185,219 s. Playwright: 864/864, 3325,680 s. Total 2675 aprovações, zero falhas, retries, skips, flaky, cancelamentos, timeouts ou casos não executados.
+- Monitor existente VAL.LAB.4e reutilizado sem modificar: 1749 amostras, zero erros; quatro arquivos Node concorrentes, CPU máxima amostrada 54,42%, RAM livre mínima 5,86 GiB, pico de 18 processos Chromium.
+- Entradas de teste pré/pós idênticas. Reporter passed/complete:true, sourcesChangedDuringRun:false, artifactsChangedDuringRun:false. O fingerprint agregado pré/pós mudou somente por oito novos caminhos de evidência sem papel classificado, sem delta nas entradas. Nenhum pin/atestação alterado.
+- Evidência oficial: tmp/validacao/2026-12-06T06-07-41-217Z-348d704a-b93a-4701-9cbf-d3fb6a68fef3/run.json. Logs, medições e resumo em output/contencao-node-20261206-01/. Não se afirma solução definitiva da causa raiz dos Web Locks.
