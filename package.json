@@ -21,7 +21,7 @@
     "test:e2e": "playwright test",
     "test": "npm run test:e2e",
     "validar:manifesto": "node scripts/validacao/manifesto.cjs",
-    "test:validacao": "node --test tests/validacao/*.unit.cjs",
+    "test:validacao": "node --test --test-concurrency=4 tests/validacao/*.unit.cjs",
     "planejar:testes": "node scripts/validacao/planejador-cli.cjs plano",
     "test:planejador": "node --test tests/validacao/planejador.unit.cjs",
     "comparar:plano": "node scripts/validacao/planejador-cli.cjs comparar",

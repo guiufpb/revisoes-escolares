@@ -73,6 +73,17 @@ restauração integral de sessões, chaves independentes, salto para frente e pa
 pré-requisitos falsos, fluxo normal após o salto, recarga, cartão ligado apenas à sessão principal,
 limpeza seletiva, 390 × 844, desktop e axe-core.
 
+## Contenção de recursos na suíte Node
+
+`npm run test:validacao` limita a execução integral a quatro arquivos concorrentes com
+`node --test --test-concurrency=4 tests/validacao/*.unit.cjs`. A configuração central é
+usada por `pretest:e2e` em `npm test`, pela CI e pela preparação do executor seletivo.
+Reaproveita a contenção experimentada nas etapas VAL.LAB.3d/3e e formalizada na 4a,
+com homologações 4b/4e. O objetivo é preservar CPU e RAM, reduzir processos Chromium
+concorrentes e mitigar condições favoráveis a timeouts e intermitências. Mantém todos
+os arquivos selecionados, a cobertura, as asserções e as exigências de aprovação.
+A contenção não comprova a solução definitiva da causa raiz das falhas de Web Locks.
+
 ## Gatilhos da suíte global
 
 A manutenção corretiva 4.3A.4-M acrescenta controles Node de formulário em Chromium com as fontes
