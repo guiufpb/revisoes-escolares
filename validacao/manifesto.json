@@ -3820,6 +3820,174 @@
         "historicalCollection": "not-configured",
         "futureCandidate": false
       }
+    },
+    {
+      "id": "alice-gramatica-noticias-substantivos-dezembro-2026",
+      "profile": "alice",
+      "subject": "gramatica",
+      "declaredEngine": "gramatica-questionarios",
+      "engine": "questionarios",
+      "primaryKey": "revisoesEscolares.alice.gramatica.noticiasSubstantivosDezembro2026.v1",
+      "configFiles": [
+        "ambiente_interativo/revisoes/alice/gramatica-noticias-substantivos-dezembro-2026.js"
+      ],
+      "contentSources": [
+        "ambiente_interativo/revisoes/alice/gramatica-noticias-substantivos-dezembro-2026.js"
+      ],
+      "capabilities": [
+        "desktop-amplo",
+        "ditado",
+        "estado-estrito",
+        "misto",
+        "opcoes-reversiveis",
+        "ordenacao",
+        "sessoes-auxiliares"
+      ],
+      "sessions": [
+        {
+          "id": "alice",
+          "key": "revisoesEscolares.alice.gramatica.noticiasSubstantivosDezembro2026.v1",
+          "principal": true
+        },
+        {
+          "id": "responsavel",
+          "key": "revisoesEscolares.alice.gramatica.noticiasSubstantivosDezembro2026.responsavel.v1",
+          "principal": false
+        }
+      ],
+      "assets": [
+        "assets/gramatica-noticias-dezembro/amigos.svg",
+        "assets/gramatica-noticias-dezembro/bicicletas.svg",
+        "assets/gramatica-noticias-dezembro/bola-2.svg",
+        "assets/gramatica-noticias-dezembro/brinquedos.svg",
+        "assets/gramatica-noticias-dezembro/capa-animais.svg",
+        "assets/gramatica-noticias-dezembro/capa-bicicleta.svg",
+        "assets/gramatica-noticias-dezembro/casa.svg",
+        "assets/gramatica-noticias-dezembro/codigo.svg",
+        "assets/gramatica-noticias-dezembro/copos.svg",
+        "assets/gramatica-noticias-dezembro/estojo.svg",
+        "assets/gramatica-noticias-dezembro/estrela-1.svg",
+        "assets/gramatica-noticias-dezembro/estrela-3.svg",
+        "assets/gramatica-noticias-dezembro/frutas.svg",
+        "assets/gramatica-noticias-dezembro/gata.svg",
+        "assets/gramatica-noticias-dezembro/janelas.svg",
+        "assets/gramatica-noticias-dezembro/livro.svg",
+        "assets/gramatica-noticias-dezembro/livros.svg",
+        "assets/gramatica-noticias-dezembro/mala.svg",
+        "assets/gramatica-noticias-dezembro/mochilas.svg",
+        "assets/gramatica-noticias-dezembro/nomes-comuns.svg",
+        "assets/gramatica-noticias-dezembro/partes-jornal.svg",
+        "assets/gramatica-noticias-dezembro/pato-lago.svg",
+        "assets/gramatica-noticias-dezembro/peixe-1.svg",
+        "assets/gramatica-noticias-dezembro/pistas.svg",
+        "assets/gramatica-noticias-dezembro/regua.svg",
+        "assets/gramatica-noticias-dezembro/resgate.svg",
+        "assets/gramatica-noticias-dezembro/sapato.svg",
+        "assets/gramatica-noticias-dezembro/tesoura.svg"
+      ],
+      "contentDependencies": [],
+      "historicalKeys": [],
+      "tests": ["tests/gramatica-alice-noticias-substantivos-dezembro-2026.spec.js"],
+      "evidence": [
+        {
+          "path": "ambiente_interativo/js/registro-revisoes.js",
+          "anchor": "alice-gramatica-noticias-substantivos-dezembro-2026"
+        }
+      ],
+      "evidenceAvailable": [],
+      "gaps": ["associacoes-por-arquivo", "validacao-humana-versionada"],
+      "maturity": {
+        "assessment": "not-evaluated",
+        "historicalCollection": "not-configured",
+        "futureCandidate": false
+      }
+    },
+    {
+      "id": "mariana-gramatica-portugues-revisao-dezembro-2026",
+      "profile": "mariana",
+      "subject": "gramatica",
+      "declaredEngine": "gramatica-questionarios",
+      "engine": "questionarios",
+      "primaryKey": "revisoesEscolares.mariana.gramatica.portuguesRevisaoDezembro2026.v1",
+      "configFiles": [
+        "ambiente_interativo/revisoes/mariana/gramatica-portugues-revisao-dezembro-2026.js"
+      ],
+      "contentSources": [
+        "ambiente_interativo/revisoes/mariana/gramatica-portugues-revisao-dezembro-2026.js"
+      ],
+      "capabilities": [
+        "desktop-amplo",
+        "ditado",
+        "estado-estrito",
+        "misto",
+        "opcoes-reversiveis",
+        "ordenacao",
+        "selecao",
+        "sessoes-auxiliares"
+      ],
+      "sessions": [
+        {
+          "id": "mariana",
+          "key": "revisoesEscolares.mariana.gramatica.portuguesRevisaoDezembro2026.v1",
+          "principal": true
+        },
+        {
+          "id": "responsavel",
+          "key": "revisoesEscolares.mariana.gramatica.portuguesRevisaoDezembro2026.responsavel.v1",
+          "principal": false
+        }
+      ],
+      "assets": [
+        "assets/gramatica-aventuras-dezembro/abelhas.svg",
+        "assets/gramatica-aventuras-dezembro/adjetivo-estudo.svg",
+        "assets/gramatica-aventuras-dezembro/album.svg",
+        "assets/gramatica-aventuras-dezembro/artigos-estudo.svg",
+        "assets/gramatica-aventuras-dezembro/banda.svg",
+        "assets/gramatica-aventuras-dezembro/bando-estudo.svg",
+        "assets/gramatica-aventuras-dezembro/batalhao-estudo.svg",
+        "assets/gramatica-aventuras-dezembro/bois.svg",
+        "assets/gramatica-aventuras-dezembro/cacho.svg",
+        "assets/gramatica-aventuras-dezembro/caes.svg",
+        "assets/gramatica-aventuras-dezembro/capa.svg",
+        "assets/gramatica-aventuras-dezembro/cavalos.svg",
+        "assets/gramatica-aventuras-dezembro/codigo.svg",
+        "assets/gramatica-aventuras-dezembro/contrarios.svg",
+        "assets/gramatica-aventuras-dezembro/criancada-estudo.svg",
+        "assets/gramatica-aventuras-dezembro/genero-exemplos.svg",
+        "assets/gramatica-aventuras-dezembro/genero.svg",
+        "assets/gramatica-aventuras-dezembro/jardim.svg",
+        "assets/gramatica-aventuras-dezembro/lobos.svg",
+        "assets/gramatica-aventuras-dezembro/manha.svg",
+        "assets/gramatica-aventuras-dezembro/meninos-mochilas.svg",
+        "assets/gramatica-aventuras-dezembro/minidicionario-estudo.svg",
+        "assets/gramatica-aventuras-dezembro/ninhada.svg",
+        "assets/gramatica-aventuras-dezembro/ovelhas.svg",
+        "assets/gramatica-aventuras-dezembro/pares.svg",
+        "assets/gramatica-aventuras-dezembro/parque.svg",
+        "assets/gramatica-aventuras-dezembro/peixes.svg",
+        "assets/gramatica-aventuras-dezembro/pessoal-estudo.svg",
+        "assets/gramatica-aventuras-dezembro/quantidades.svg",
+        "assets/gramatica-aventuras-dezembro/ramalhete.svg",
+        "assets/gramatica-aventuras-dezembro/sementes.svg",
+        "assets/gramatica-aventuras-dezembro/time.svg",
+        "assets/gramatica-aventuras-dezembro/tirinha.svg"
+      ],
+      "contentDependencies": [],
+      "historicalKeys": [],
+      "tests": ["tests/gramatica-mariana-portugues-revisao-dezembro-2026.spec.js"],
+      "evidence": [
+        {
+          "path": "ambiente_interativo/js/registro-revisoes.js",
+          "anchor": "mariana-gramatica-portugues-revisao-dezembro-2026"
+        }
+      ],
+      "evidenceAvailable": [],
+      "gaps": ["associacoes-por-arquivo", "validacao-humana-versionada"],
+      "maturity": {
+        "assessment": "not-evaluated",
+        "historicalCollection": "not-configured",
+        "futureCandidate": false
+      }
     }
   ],
   "engines": [
@@ -3855,7 +4023,9 @@
         "mariana-gramatica-h-til-vocabulario",
         "mariana-gramatica-singular-plural-cotidiano-outubro-2026",
         "alice-historia-caixa-lembrancas-outubro-2026",
-        "alice-gramatica-pontuacao-interpretacao-outubro-2026"
+        "alice-gramatica-pontuacao-interpretacao-outubro-2026",
+        "alice-gramatica-noticias-substantivos-dezembro-2026",
+        "mariana-gramatica-portugues-revisao-dezembro-2026"
       ],
       "dependencies": [
         {
@@ -4319,7 +4489,9 @@
         "mariana-gramatica-portugues-prova-outubro-2026",
         "alice-gramatica-contos-digrafos-vocabulario",
         "alice-gramatica-pontuacao-lh-xch-outubro-2026",
-        "alice-gramatica-pontuacao-interpretacao-outubro-2026"
+        "alice-gramatica-pontuacao-interpretacao-outubro-2026",
+        "alice-gramatica-noticias-substantivos-dezembro-2026",
+        "mariana-gramatica-portugues-revisao-dezembro-2026"
       ],
       "dependencies": [],
       "contracts": [],
@@ -4350,7 +4522,9 @@
         "alice-gramatica-pontuacao-lh-xch-outubro-2026",
         "alice-gramatica-h-til-vocabulario",
         "mariana-gramatica-h-til-vocabulario",
-        "alice-gramatica-pontuacao-interpretacao-outubro-2026"
+        "alice-gramatica-pontuacao-interpretacao-outubro-2026",
+        "alice-gramatica-noticias-substantivos-dezembro-2026",
+        "mariana-gramatica-portugues-revisao-dezembro-2026"
       ],
       "dependencies": [],
       "contracts": [],
@@ -4436,7 +4610,9 @@
         "alice-gramatica-pontuacao-lh-xch-outubro-2026",
         "mariana-gramatica-singular-plural-cotidiano-outubro-2026",
         "alice-historia-caixa-lembrancas-outubro-2026",
-        "alice-gramatica-pontuacao-interpretacao-outubro-2026"
+        "alice-gramatica-pontuacao-interpretacao-outubro-2026",
+        "alice-gramatica-noticias-substantivos-dezembro-2026",
+        "mariana-gramatica-portugues-revisao-dezembro-2026"
       ],
       "dependencies": [],
       "contracts": [],
@@ -4513,7 +4689,9 @@
         "mariana-geografia-transportes-comunicacao-setembro-2026",
         "alice-geografia-moradias-lugares-interior-setembro-2026",
         "mariana-gramatica-pontuacao-ortografia-vocabulario-setembro-2026",
-        "alice-gramatica-pontuacao-lh-xch-outubro-2026"
+        "alice-gramatica-pontuacao-lh-xch-outubro-2026",
+        "alice-gramatica-noticias-substantivos-dezembro-2026",
+        "mariana-gramatica-portugues-revisao-dezembro-2026"
       ],
       "dependencies": [],
       "contracts": [],
@@ -4553,7 +4731,9 @@
         "mariana-ciencias-plantas-sol-setembro-2026",
         "mariana-gramatica-pontuacao-ortografia-vocabulario-setembro-2026",
         "mariana-gramatica-portugues-prova-outubro-2026",
-        "alice-gramatica-pontuacao-lh-xch-outubro-2026"
+        "alice-gramatica-pontuacao-lh-xch-outubro-2026",
+        "alice-gramatica-noticias-substantivos-dezembro-2026",
+        "mariana-gramatica-portugues-revisao-dezembro-2026"
       ],
       "dependencies": [],
       "contracts": [],
@@ -4582,7 +4762,9 @@
         "mariana-ciencias-plantas-sol-setembro-2026",
         "mariana-gramatica-pontuacao-ortografia-vocabulario-setembro-2026",
         "mariana-gramatica-portugues-prova-outubro-2026",
-        "alice-gramatica-pontuacao-lh-xch-outubro-2026"
+        "alice-gramatica-pontuacao-lh-xch-outubro-2026",
+        "alice-gramatica-noticias-substantivos-dezembro-2026",
+        "mariana-gramatica-portugues-revisao-dezembro-2026"
       ],
       "dependencies": [],
       "contracts": [],
@@ -4657,7 +4839,8 @@
         "alice-ciencias-objetos-emocoes-alimentacao-setembro-2026",
         "mariana-ciencias-plantas-sol-setembro-2026",
         "mariana-gramatica-pontuacao-ortografia-vocabulario-setembro-2026",
-        "alice-gramatica-pontuacao-lh-xch-outubro-2026"
+        "alice-gramatica-pontuacao-lh-xch-outubro-2026",
+        "mariana-gramatica-portugues-revisao-dezembro-2026"
       ],
       "dependencies": [],
       "contracts": [],
@@ -4684,7 +4867,9 @@
         "mariana-ingles-at-school-atividade-3",
         "mariana-gramatica-portugues-prova-outubro-2026",
         "alice-gramatica-pontuacao-lh-xch-outubro-2026",
-        "alice-gramatica-pontuacao-interpretacao-outubro-2026"
+        "alice-gramatica-pontuacao-interpretacao-outubro-2026",
+        "alice-gramatica-noticias-substantivos-dezembro-2026",
+        "mariana-gramatica-portugues-revisao-dezembro-2026"
       ],
       "dependencies": [],
       "contracts": [],
@@ -9033,6 +9218,83 @@
       "cases": [],
       "gaps": ["series-individuais"],
       "expectedCases": 124
+    },
+    {
+      "file": "tests/gramatica-alice-noticias-substantivos-dezembro-2026.spec.js",
+      "revisions": ["alice-gramatica-noticias-substantivos-dezembro-2026"],
+      "engines": ["questionarios"],
+      "capabilities": [
+        "desktop-amplo",
+        "ditado",
+        "estado-estrito",
+        "misto",
+        "opcoes-reversiveis",
+        "ordenacao",
+        "sessoes-auxiliares"
+      ],
+      "contracts": [],
+      "platforms": ["windows", "linux"],
+      "fixtures": ["tests/confirmar-servidor-local.cjs"],
+      "defaults": {
+        "coverage": ["behavioral-contract"],
+        "oracle": "independent",
+        "journeyScope": "contract",
+        "limitations": ["Sem audição de voz instalada ou validação infantil."]
+      },
+      "cases": [
+        {
+          "id": "gabarito-noticias-gramatica-alice",
+          "pattern": "^percurso editorial independente das 27 questões vale 27 pontos$",
+          "expectedMatches": 1,
+          "metadata": {
+            "coverage": ["complete-journey"],
+            "oracle": "independent",
+            "journeyScope": "questions",
+            "limitations": ["Percurso automatizado com gabarito do roteiro."]
+          }
+        }
+      ],
+      "gaps": ["associacoes-por-arquivo"],
+      "expectedCases": 6
+    },
+    {
+      "file": "tests/gramatica-mariana-portugues-revisao-dezembro-2026.spec.js",
+      "revisions": ["mariana-gramatica-portugues-revisao-dezembro-2026"],
+      "engines": ["questionarios"],
+      "capabilities": [
+        "desktop-amplo",
+        "ditado",
+        "estado-estrito",
+        "misto",
+        "opcoes-reversiveis",
+        "ordenacao",
+        "selecao",
+        "sessoes-auxiliares"
+      ],
+      "contracts": [],
+      "platforms": ["windows", "linux"],
+      "fixtures": ["tests/confirmar-servidor-local.cjs"],
+      "defaults": {
+        "coverage": ["behavioral-contract"],
+        "oracle": "independent",
+        "journeyScope": "contract",
+        "limitations": ["Sem audição de voz instalada ou validação infantil."]
+      },
+      "cases": [
+        {
+          "id": "gabarito-aventuras-gramatica-mariana",
+          "pattern": "^percurso editorial independente das 30 questões vale 30 pontos$",
+          "expectedMatches": 1,
+          "metadata": {
+            "coverage": ["complete-journey"],
+            "oracle": "independent",
+            "journeyScope": "questions",
+            "limitations": ["Percurso automatizado com gabarito do roteiro."]
+          }
+        }
+      ],
+      "gaps": ["associacoes-por-arquivo"],
+      "expectedCases": 8
     }
   ],
   "keyExceptions": [],
@@ -9079,7 +9341,7 @@
     }
   ],
   "discovery": {
-    "fileCount": 50,
-    "caseCount": 850
+    "fileCount": 52,
+    "caseCount": 864
   }
 }

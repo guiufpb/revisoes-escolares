@@ -411,6 +411,10 @@
       })
     )
       return;
+    document.getElementById('abrir-mariana-gramatica-portugues-revisao-dezembro-2026').hidden =
+      aluno !== 'mariana';
+    document.getElementById('abrir-alice-gramatica-noticias-substantivos-dezembro-2026').hidden =
+      aluno !== 'alice';
     document.getElementById('abrir-alice-gramatica-pontuacao-interpretacao-outubro-2026').hidden =
       aluno !== 'alice';
     document.getElementById('abrir-historia-caixa-lembrancas-outubro-2026').hidden =
@@ -579,6 +583,20 @@
       document.getElementById('abrir-laboratorio').focus({ preventScroll: true });
       window.scrollTo({ top: scroll, behavior: 'auto' });
     });
+    document
+      .getElementById('abrir-mariana-gramatica-portugues-revisao-dezembro-2026')
+      .addEventListener('click', function () {
+        if (alunoAtual !== 'mariana') return;
+        window.QuestionariosRevisoes.abrir('mariana-gramatica-portugues-revisao-dezembro-2026');
+        atualizarResumo();
+      });
+    document
+      .getElementById('abrir-alice-gramatica-noticias-substantivos-dezembro-2026')
+      .addEventListener('click', function () {
+        if (alunoAtual !== 'alice') return;
+        window.QuestionariosRevisoes.abrir('alice-gramatica-noticias-substantivos-dezembro-2026');
+        atualizarResumo();
+      });
     document
       .getElementById('abrir-alice-gramatica-pontuacao-interpretacao-outubro-2026')
       .addEventListener('click', function () {

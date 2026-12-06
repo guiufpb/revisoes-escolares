@@ -94,6 +94,8 @@ import './ingles.js';
 import '../revisoes/mariana/gramatica-singular-plural-cotidiano-outubro-2026.js';
 import '../revisoes/alice/historia-caixa-lembrancas-outubro-2026.js';
 import '../revisoes/alice/gramatica-pontuacao-interpretacao-outubro-2026.js';
+import '../revisoes/alice/gramatica-noticias-substantivos-dezembro-2026.js';
+import '../revisoes/mariana/gramatica-portugues-revisao-dezembro-2026.js';
 import './app.js';
 
 // Os módulos UMD são CommonJS no build; publicar somente as APIs da ponte.

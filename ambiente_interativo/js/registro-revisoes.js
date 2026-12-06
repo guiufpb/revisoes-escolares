@@ -3,6 +3,26 @@
 
   var revisoes = [
     {
+      id: 'mariana-gramatica-portugues-revisao-dezembro-2026',
+      aluno: 'mariana',
+      titulo: 'Aventuras com as palavras — Revisão de Português e Gramática',
+      cartaoId: 'abrir-mariana-gramatica-portugues-revisao-dezembro-2026',
+      painelId: 'tela-gramatica-mariana',
+      chaveArmazenamento: 'revisoesEscolares.mariana.gramatica.portuguesRevisaoDezembro2026.v1',
+      totalEtapas: 30,
+      controladorCompartilhado: 'gramatica-questionarios',
+    },
+    {
+      id: 'alice-gramatica-noticias-substantivos-dezembro-2026',
+      aluno: 'alice',
+      titulo: 'Notícias e desafios de Gramática',
+      cartaoId: 'abrir-alice-gramatica-noticias-substantivos-dezembro-2026',
+      painelId: 'tela-gramatica-mariana',
+      chaveArmazenamento: 'revisoesEscolares.alice.gramatica.noticiasSubstantivosDezembro2026.v1',
+      totalEtapas: 27,
+      controladorCompartilhado: 'gramatica-questionarios',
+    },
+    {
       id: 'alice-gramatica-pontuacao-interpretacao-outubro-2026',
       aluno: 'alice',
       titulo: 'Sinais de pontuação e interpretação de texto',

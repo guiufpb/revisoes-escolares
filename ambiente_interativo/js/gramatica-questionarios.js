@@ -1203,88 +1203,168 @@
     return Array.isArray(respostas) ? respostas.slice(0, item.itens.length) : [];
   }
 
-  function montarCampos(item, respostas) {
+  function textoDeApoio(texto) {
+    return texto ? '<p class="texto-parte-gramatica">' + escapar(texto) + '</p>' : '';
+  }
+
+  function imagemDeApoio(dados) {
+    return dados.imagem
+      ? '<img src="' + escapar(dados.imagem) + '" alt="' + escapar(dados.imagemAlt || '') + '">'
+      : '';
+  }
+
+  function montarPartes(item, itens) {
+    var partes = item.partes;
+    if (
+      !Array.isArray(partes) ||
+      !partes.every(function (parte) {
+        return Number.isInteger(parte.quantidade) && parte.quantidade > 0 && parte.titulo;
+      }) ||
+      partes.reduce(function (total, parte) {
+        return total + parte.quantidade;
+      }, 0) !== itens.length
+    )
+      return itens.join('');
+
+    var inicio = 0;
+    return partes
+      .map(function (parte, indice) {
+        var conteudoParte = itens.slice(inicio, inicio + parte.quantidade).join('');
+        inicio += parte.quantidade;
+        var rotulo = 'gramatica-parte-' + indice;
+        return (
+          '<section class="parte-gramatica" aria-labelledby="' +
+          rotulo +
+          '">' +
+          '<header class="cabecalho-parte-gramatica"><h2 id="' +
+          rotulo +
+          '">' +
+          escapar(parte.titulo) +
+          '</h2>' +
+          textoDeApoio(parte.instrucao) +
+          textoDeApoio(parte.apoio) +
+          imagemDeApoio(parte) +
+          '</header>' +
+          (parte.contexto
+            ? '<blockquote class="contexto-parte-gramatica">' +
+              escapar(parte.contexto) +
+              '</blockquote>'
+            : '') +
+          (item.tipo === 'campos'
+            ? '<div class="lista-campos-mariana">' + conteudoParte + '</div>'
+            : conteudoParte) +
+          '</section>'
+        );
+      })
+      .join('');
+  }
+
+  function montarEstudoAposAcerto(estudo) {
+    if (!estudo) return '';
     return (
-      '<div class="lista-campos-mariana">' +
-      item.itens
-        .map(function (subitem, indice) {
-          var idCampo =
-            'gramatica-resposta-' +
-            (item.apresentacaoDitadoSegura ? 'ditado' : item.id) +
-            '-' +
-            indice;
-          if (item.ditado) {
-            return (
-              '<div class="campo-mariana campo-mariana-ditado' +
-              (subitem.fraseCompleta ? ' campo-gramatica-frase' : '') +
-              '"><label for="' +
-              escapar(idCampo) +
-              '"><span>' +
-              escapar(subitem.pergunta) +
-              '</span></label><div class="campo-resposta-ditado"><input id="' +
-              escapar(idCampo) +
-              '" type="text" data-resposta-gramatica="' +
-              indice +
-              '" value="' +
-              escapar(respostas[indice] || '') +
-              '" autocomplete="off" autocapitalize="' +
-              (subitem.maiusculasObrigatorias ? 'off' : 'sentences') +
-              '"' +
-              (item.unidadeDitado ? ' spellcheck="false"' : '') +
-              '>' +
-              window.GramaticaDitado.botaoHtml(indice, item.unidadeDitado, subitem.rotuloDitado) +
-              '</div>' +
-              (subitem.inserirTravessao
-                ? '<button class="botao-secundario" type="button" data-inserir-travessao="' +
-                  indice +
-                  '">Inserir travessão —</button>'
-                : '') +
-              '</div>'
-            );
-          }
-          if (subitem.inserirTravessao) {
-            return (
-              '<div class="campo-mariana' +
-              (subitem.fraseCompleta ? ' campo-gramatica-frase' : '') +
-              '"><label for="' +
-              escapar(idCampo) +
-              '"><span>' +
-              escapar(subitem.pergunta) +
-              '</span></label><input id="' +
-              escapar(idCampo) +
-              '" type="text" data-resposta-gramatica="' +
-              indice +
-              '" value="' +
-              escapar(respostas[indice] || '') +
-              '" autocomplete="off" autocapitalize="sentences">' +
-              '<button class="botao-secundario" type="button" data-inserir-travessao="' +
-              indice +
-              '">Inserir travessão —</button></div>'
-            );
-          }
+      '<details class="estudo-gramatica" hidden><summary>' +
+      escapar(estudo.titulo) +
+      '</summary>' +
+      textoDeApoio(estudo.texto) +
+      '<ul class="grade-estudo-gramatica">' +
+      estudo.cartoes
+        .map(function (cartao) {
           return (
-            '<label class="campo-mariana' +
-            (subitem.fraseCompleta ? ' campo-gramatica-frase' : '') +
-            '"><span>' +
-            escapar(subitem.pergunta) +
-            '</span>' +
-            (subitem.imagem
-              ? '<img class="imagem-campo-questionario" src="' +
-                escapar(subitem.imagem) +
-                '" alt="' +
-                escapar(subitem.imagemAlt || '') +
-                '">'
-              : '') +
-            '<input type="text" data-resposta-gramatica="' +
-            indice +
-            '" value="' +
-            escapar(respostas[indice] || '') +
-            '" autocomplete="off" autocapitalize="sentences"></label>'
+            '<li>' +
+            imagemDeApoio(cartao) +
+            '<strong>' +
+            escapar(cartao.titulo) +
+            '</strong><span>' +
+            escapar(cartao.descricao) +
+            '</span></li>'
           );
         })
         .join('') +
-      '</div>'
+      '</ul></details>'
     );
+  }
+
+  function mostrarEstudoAposAcerto(sucesso) {
+    var estudo = conteudo.querySelector('.estudo-gramatica');
+    if (!estudo) return;
+    estudo.hidden = !sucesso;
+    if (!sucesso) estudo.open = false;
+  }
+
+  function montarCampos(item, respostas) {
+    var campos = item.itens.map(function (subitem, indice) {
+      var idCampo =
+        'gramatica-resposta-' + (item.apresentacaoDitadoSegura ? 'ditado' : item.id) + '-' + indice;
+      if (item.ditado) {
+        return (
+          '<div class="campo-mariana campo-mariana-ditado' +
+          (subitem.fraseCompleta ? ' campo-gramatica-frase' : '') +
+          '"><label for="' +
+          escapar(idCampo) +
+          '"><span>' +
+          escapar(subitem.pergunta) +
+          '</span></label><div class="campo-resposta-ditado"><input id="' +
+          escapar(idCampo) +
+          '" type="text" data-resposta-gramatica="' +
+          indice +
+          '" value="' +
+          escapar(respostas[indice] || '') +
+          '" autocomplete="off" autocapitalize="' +
+          (subitem.maiusculasObrigatorias ? 'off' : 'sentences') +
+          '"' +
+          (item.unidadeDitado ? ' spellcheck="false"' : '') +
+          '>' +
+          window.GramaticaDitado.botaoHtml(indice, item.unidadeDitado, subitem.rotuloDitado) +
+          '</div>' +
+          (subitem.inserirTravessao
+            ? '<button class="botao-secundario" type="button" data-inserir-travessao="' +
+              indice +
+              '">Inserir travessão —</button>'
+            : '') +
+          '</div>'
+        );
+      }
+      if (subitem.inserirTravessao) {
+        return (
+          '<div class="campo-mariana' +
+          (subitem.fraseCompleta ? ' campo-gramatica-frase' : '') +
+          '"><label for="' +
+          escapar(idCampo) +
+          '"><span>' +
+          escapar(subitem.pergunta) +
+          '</span></label><input id="' +
+          escapar(idCampo) +
+          '" type="text" data-resposta-gramatica="' +
+          indice +
+          '" value="' +
+          escapar(respostas[indice] || '') +
+          '" autocomplete="off" autocapitalize="sentences">' +
+          '<button class="botao-secundario" type="button" data-inserir-travessao="' +
+          indice +
+          '">Inserir travessão —</button></div>'
+        );
+      }
+      return (
+        '<label class="campo-mariana' +
+        (subitem.fraseCompleta ? ' campo-gramatica-frase' : '') +
+        '"><span>' +
+        escapar(subitem.pergunta) +
+        '</span>' +
+        (subitem.imagem
+          ? '<img class="imagem-campo-questionario" src="' +
+            escapar(subitem.imagem) +
+            '" alt="' +
+            escapar(subitem.imagemAlt || '') +
+            '">'
+          : '') +
+        '<input type="text" data-resposta-gramatica="' +
+        indice +
+        '" value="' +
+        escapar(respostas[indice] || '') +
+        '" autocomplete="off" autocapitalize="sentences"></label>'
+      );
+    });
+    return '<div class="lista-campos-mariana">' + montarPartes(item, campos) + '</div>';
   }
 
   function respostaPreenchida(item, subitem, resposta) {
@@ -1298,90 +1378,87 @@
   }
 
   function montarOpcoes(item, respostas) {
-    return item.itens
-      .map(function (subitem, indice) {
-        var mapa = indice === 0 ? item.mapaVisual : null;
-        if (mapa) {
-          return (
-            '<fieldset class="questao-mariana questao-mapa-visual" data-item-gramatica="' +
-            indice +
-            '"><legend>' +
-            escapar(subitem.pergunta) +
-            '</legend><div class="mapa-visual-questionario" role="group" aria-label="' +
-            escapar(mapa.rotulo || subitem.pergunta) +
-            '"><img src="' +
-            escapar(mapa.imagem) +
-            '" alt="' +
-            escapar(mapa.descricao || '') +
-            '">' +
-            mapa.pontos
-              .map(function (ponto) {
-                var selecionada = respostas[indice] === ponto.opcao;
-                return (
-                  '<button type="button" class="ponto-mapa-visual opcao-mariana' +
-                  (selecionada ? ' selecionada' : '') +
-                  '" style="--mapa-x:' +
-                  Math.max(0, Math.min(100, Number(ponto.x) || 0)) +
-                  '%;--mapa-y:' +
-                  Math.max(0, Math.min(100, Number(ponto.y) || 0)) +
-                  '%" data-opcao-gramatica="' +
-                  escapar(ponto.opcao) +
-                  '" aria-pressed="' +
-                  String(selecionada) +
-                  '" aria-label="' +
-                  escapar(ponto.rotulo || ponto.opcao) +
-                  '"><span aria-hidden="true">' +
-                  (selecionada ? '✓' : '○') +
-                  '</span><span class="rotulo-ponto-mapa">' +
-                  escapar(ponto.opcao) +
-                  '</span></button>'
-                );
-              })
-              .join('') +
-            '</div></fieldset>'
-          );
-        }
+    var opcoes = item.itens.map(function (subitem, indice) {
+      var mapa = indice === 0 ? item.mapaVisual : null;
+      if (mapa) {
         return (
-          '<fieldset class="questao-mariana" data-item-gramatica="' +
+          '<fieldset class="questao-mariana questao-mapa-visual" data-item-gramatica="' +
           indice +
           '"><legend>' +
           escapar(subitem.pergunta) +
-          '</legend>' +
-          (subitem.imagem
-            ? '<img class="' +
-              (subitem.imagemAmpla
-                ? 'imagem-item-questionario-ampla'
-                : 'imagem-item-questionario') +
-              '" src="' +
-              escapar(subitem.imagem) +
-              '" alt="' +
-              escapar(subitem.imagemAlt || '') +
-              '">'
-            : '') +
-          '<div class="opcoes-mariana">' +
-          subitem.opcoes
-            .map(function (opcao) {
-              var selecionada = respostas[indice] === opcao;
+          '</legend><div class="mapa-visual-questionario" role="group" aria-label="' +
+          escapar(mapa.rotulo || subitem.pergunta) +
+          '"><img src="' +
+          escapar(mapa.imagem) +
+          '" alt="' +
+          escapar(mapa.descricao || '') +
+          '">' +
+          mapa.pontos
+            .map(function (ponto) {
+              var selecionada = respostas[indice] === ponto.opcao;
               return (
-                '<button type="button" class="opcao-mariana' +
+                '<button type="button" class="ponto-mapa-visual opcao-mariana' +
                 (selecionada ? ' selecionada' : '') +
-                '" data-opcao-gramatica="' +
-                escapar(opcao) +
+                '" style="--mapa-x:' +
+                Math.max(0, Math.min(100, Number(ponto.x) || 0)) +
+                '%;--mapa-y:' +
+                Math.max(0, Math.min(100, Number(ponto.y) || 0)) +
+                '%" data-opcao-gramatica="' +
+                escapar(ponto.opcao) +
                 '" aria-pressed="' +
                 String(selecionada) +
-                '">' +
-                (item.opcoesReversiveis
-                  ? '<span aria-hidden="true">' + (selecionada ? '✓ ' : '○ ') + '</span>'
-                  : '') +
-                escapar(opcao) +
-                '</button>'
+                '" aria-label="' +
+                escapar(ponto.rotulo || ponto.opcao) +
+                '"><span aria-hidden="true">' +
+                (selecionada ? '✓' : '○') +
+                '</span><span class="rotulo-ponto-mapa">' +
+                escapar(ponto.opcao) +
+                '</span></button>'
               );
             })
             .join('') +
           '</div></fieldset>'
         );
-      })
-      .join('');
+      }
+      return (
+        '<fieldset class="questao-mariana" data-item-gramatica="' +
+        indice +
+        '"><legend>' +
+        escapar(subitem.pergunta) +
+        '</legend>' +
+        (subitem.imagem
+          ? '<img class="' +
+            (subitem.imagemAmpla ? 'imagem-item-questionario-ampla' : 'imagem-item-questionario') +
+            '" src="' +
+            escapar(subitem.imagem) +
+            '" alt="' +
+            escapar(subitem.imagemAlt || '') +
+            '">'
+          : '') +
+        '<div class="opcoes-mariana">' +
+        subitem.opcoes
+          .map(function (opcao) {
+            var selecionada = respostas[indice] === opcao;
+            return (
+              '<button type="button" class="opcao-mariana' +
+              (selecionada ? ' selecionada' : '') +
+              '" data-opcao-gramatica="' +
+              escapar(opcao) +
+              '" aria-pressed="' +
+              String(selecionada) +
+              '">' +
+              (item.opcoesReversiveis
+                ? '<span aria-hidden="true">' + (selecionada ? '✓ ' : '○ ') + '</span>'
+                : '') +
+              escapar(opcao) +
+              '</button>'
+            );
+          })
+          .join('') +
+        '</div></fieldset>'
+      );
+    });
+    return montarPartes(item, opcoes);
   }
 
   function atualizarNavegacao() {
@@ -1410,6 +1487,7 @@
     retorno.className =
       'retorno retorno-mariana retorno-gramatica ' + (sucesso ? 'sucesso' : 'tente-novamente');
     retorno.textContent = mensagem || item.dica;
+    if (item.estudoAposAcerto) mostrarEstudoAposAcerto(sucesso);
   }
 
   function invalidarCorrecao(item) {
@@ -1425,6 +1503,7 @@
     var retorno = conteudo.querySelector('.retorno-gramatica');
     retorno.className = 'retorno retorno-mariana retorno-gramatica';
     retorno.textContent = '';
+    if (item.estudoAposAcerto) mostrarEstudoAposAcerto(false);
     salvar();
     atualizarNavegacao();
   }
@@ -1441,7 +1520,8 @@
           estado.respostas[item.id] = respostas;
           invalidarCorrecao(item);
         },
-        escapar
+        escapar,
+        item.partes && montarPartes.bind(null, item)
       );
     } else if (item.tipo === 'campos') {
       conteudo.querySelectorAll('[data-resposta-gramatica]').forEach(function (input) {
@@ -1657,7 +1737,14 @@
     var item = revisaoAtiva.questoes[estado.questaoAtual];
     var respostas = respostasDaQuestao(item);
     conteudo.innerHTML =
-      '<article class="etapa-mariana"><div class="cabecalho-etapa-mariana"><div>' +
+      '<article class="etapa-mariana' +
+      (item.partes &&
+      item.partes.some(function (parte) {
+        return parte.contexto;
+      })
+        ? ' etapa-com-contexto-fixo'
+        : '') +
+      '"><div class="cabecalho-etapa-mariana"><div>' +
       '<p class="etiqueta">' +
       escapar(item.bloco) +
       '</p><h1 id="gramatica-titulo-questao">' +
@@ -1702,13 +1789,20 @@
         : '') +
       (window.QuestionariosInteracoes.aceita(item)
         ? '<div data-interacao-questionario>' +
-          window.QuestionariosInteracoes.montar(item, respostas, escapar) +
+          window.QuestionariosInteracoes.montar(
+            item,
+            respostas,
+            escapar,
+            item.partes && montarPartes.bind(null, item)
+          ) +
           '</div>'
         : item.tipo === 'campos'
           ? montarCampos(item, respostas)
           : montarOpcoes(item, respostas)) +
       '<div class="acoes-atividade-mariana"><button class="botao-principal botao-grande" type="button" data-conferir-gramatica>Conferir</button>' +
-      '<div class="retorno retorno-mariana retorno-gramatica" role="status" aria-live="polite"></div></div></div></div></article>';
+      '<div class="retorno retorno-mariana retorno-gramatica" role="status" aria-live="polite"></div></div>' +
+      montarEstudoAposAcerto(item.estudoAposAcerto) +
+      '</div></div></article>';
     configurarInteracoes(item);
     if (estado.corrigidas[item.id]) {
       marcarResultado(
