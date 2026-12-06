@@ -44,6 +44,18 @@ Nao produza uma sequencia longa composta apenas por perguntas. Quando um conceit
 
 O apoio nao precisa valer ponto. Ensine apenas o necessario e nao revele diretamente a resposta da atividade seguinte.
 
+## Transições entre subquestões
+
+Em qualquer matéria, dê a cada mudança significativa de objetivo pedagógico seu próprio
+enunciado junto dos exercícios. Use explicação, exemplo diferente da resposta ou dica quando
+necessário. Agrupe itens que usam o mesmo apoio e mantenha esse apoio disponível durante a
+resolução. A criança deve entender a transição sem intervenção constante de um adulto.
+
+Confira a legibilidade das ilustrações no tamanho de uso. Desktop Amplo deve organizar os apoios
+e exercícios próximos, com rolagem vertical se necessário. Automação não substitui a observação
+da criança ao ler a instrução e avançar entre tarefas. A regra do projeto está em
+[Qualidade das questões](../../../../documentacao/ambiente-interativo/pedagogia/QUALIDADE_DAS_QUESTOES.md).
+
 ## Densidade pedagogica
 
 Densidade pedagogica significa oferecer conhecimento, retomada, observacao, aplicacao, feedback e consolidacao ao longo do percurso. Nao significa escrever muito.
@@ -106,6 +118,14 @@ A matriz deve mostrar todos os conceitos relevantes sem inflar o percurso com re
 ## Gate pedagogico antes do Markdown
 
 Responda a todos os itens antes de gerar a sintese final ou o prompt de implementacao:
+
+Consulte obrigatoriamente [Qualidade das questões](../../../../documentacao/ambiente-interativo/pedagogia/QUALIDADE_DAS_QUESTOES.md)
+no planejamento e na auditoria de qualquer matéria. Para aprovar o gate, confira também todos os
+critérios da seção [Transições entre subquestões](#transições-entre-subquestões): clareza,
+separação dos objetivos, proximidade dos enunciados, explicações e exemplos antes da cobrança
+quando necessários, agrupamento pelo apoio, contexto disponível, exemplos distintos das respostas,
+legibilidade efetiva, autonomia da criança e organização pedagógica do Desktop Amplo.
+Registre na síntese a evidência dessa conferência e a aplicabilidade dos recursos.
 
 1. Todos os topicos obrigatorios da prova foram contemplados?
 2. Todas as paginas relevantes do caderno foram consideradas?

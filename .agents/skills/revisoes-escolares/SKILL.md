@@ -54,6 +54,18 @@ A formula central da v2 e:
 
 Economia de contexto e processamento nunca significa economia pedagogica.
 
+Para toda criação ou evolução pedagógica de revisão, independentemente da matéria, consulte
+obrigatoriamente `documentacao/ambiente-interativo/pedagogia/QUALIDADE_DAS_QUESTOES.md` durante
+o planejamento e a auditoria pedagógica. Utilize suas regras como critérios do gate pedagógico,
+sem duplicar integralmente seu conteúdo nesta skill.
+
+Quando a questão precisar de agrupamento pedagógico ou material de estudo após o acerto,
+consulte a seção “Partes pedagógicas na mesma questão” de
+`documentacao/ambiente-interativo/infraestrutura/QUESTIONARIOS_E_INTERACOES.md`. Reutilize
+`partes`, enunciados, exemplos, apoios e cartões de `estudoAposAcerto` quando forem adequados,
+respeitando o contrato documentado de restauração, índices, chaves e pontuação. Questões simples
+podem usar a apresentação existente sem esses recursos.
+
 Na fase pedagogica, estude todas as fontes relevantes, incluindo texto e elementos visuais, monte a matriz de cobertura e conclua o gate pedagogico. A prova define o nucleo obrigatorio, nao o limite da revisao. A revisao deve combinar **ensinar -> observar -> praticar -> verificar -> consolidar**.
 
 Preencha a sintese durante a analise para registrar fontes, matriz, plano e resultado do gate. Somente depois de corrigir todas as lacunas e aprovar o gate, finalize a sintese e gere o Markdown de implementacao para o Codex. Leia `references/pedagogia-e-cobertura.md` para analisar materiais, planejar ensino, textos de apoio, diversidade, ilustracoes, validacao textual e o gate completo. Use `assets/modelo-sintese-pedagogica.md` para registrar a passagem entre as fases.
