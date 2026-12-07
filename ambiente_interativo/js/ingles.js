@@ -11,6 +11,7 @@
   var geracaoAudioLocal = 0;
   var revisaoPosRespostaEmReproducao = null;
   var historiaEmReproducao = null;
+  var apoioAntesDaQuestao = null;
   var modoResponsavelAtivo = false;
   var sessaoResponsavelAtual = null;
   var focoAntesDoPainelResponsavel = null;
@@ -277,15 +278,53 @@
       'Resposta em edição. Complete todas as partes e confira.';
   }
 
-  function ouvirApoio(texto, idioma, unidade) {
+  function ouvirApoio(texto, idioma, unidade, aoEstado) {
     geracaoAudioLocal += 1;
-    window.AudioRevisoes.falar({
-      texto: texto,
-      idioma: idioma,
-      velocidade: idioma === 'en-US' ? 0.62 : 0.82,
-      unidadeAudio: unidade || 'frase',
-      origem: 'ingles-apoio',
-    });
+    window.AudioRevisoes.falar(
+      {
+        texto: texto,
+        idioma: idioma,
+        velocidade: idioma === 'en-US' ? 0.62 : 0.82,
+        unidadeAudio: unidade || 'frase',
+        origem: 'ingles-apoio',
+        aoEstado: aoEstado,
+      },
+      !aoEstado
+    );
+  }
+
+  function renderizarApoioAntesDaQuestao(questao) {
+    var dados =
+      questao &&
+      (unidadeAtual.apoiosAntesDasQuestoes || []).find(function (apoio) {
+        return apoio.questoes.indexOf(questao.id) >= 0;
+      });
+    if (apoioAntesDaQuestao && apoioAntesDaQuestao.dados === dados) return;
+
+    if (apoioAntesDaQuestao) {
+      apoioAntesDaQuestao.controle.parar();
+      elemento('ingles-apoio-antes-da-questao').remove();
+    }
+    apoioAntesDaQuestao = null;
+    if (!dados) return;
+
+    var controle = window.InglesInteracoes.montarApoioAntesDaQuestao(
+      elemento('ingles-conteudo-questao'),
+      dados,
+      {
+        ouvir: function (texto, aoEstado) {
+          ouvirApoio(texto, 'en-US', 'frase', aoEstado);
+        },
+        parar: function () {
+          window.AudioRevisoes.parar({ origem: 'ingles-apoio' });
+        },
+        focarQuestao: function () {
+          elemento('ingles-ouvir-pergunta').focus();
+        },
+      }
+    );
+    apoioAntesDaQuestao = { dados: dados, controle: controle };
+    if (!modoResponsavelAtivo) controle.titulo.focus({ preventScroll: true });
   }
 
   function ouvirEstimulo(item, devagar) {
@@ -1511,6 +1550,7 @@
   }
 
   function renderizarRevisaoPosResposta(questao) {
+    if (apoioAntesDaQuestao) apoioAntesDaQuestao.controle.parar();
     var atividades = todasAsAtividades(unidadeAtual);
     var dados = questao.revisaoPosResposta;
     var concluida = revisaoDaQuestaoConcluida(questao);
@@ -1583,6 +1623,7 @@
       return;
     }
     elemento('ingles-conteudo-questao').hidden = false;
+    renderizarApoioAntesDaQuestao(questao);
     elemento('ingles-revisao-pos-resposta').hidden = true;
     elemento('ingles-editar-respostas').hidden = true;
     elemento('ingles-progresso-atividade').textContent =
@@ -1682,6 +1723,7 @@
     var atividades = todasAsAtividades(unidadeAtual);
     var acertos = quantidadeDeAcertos();
     var lista = elemento('ingles-lista-revisao');
+    renderizarApoioAntesDaQuestao(null);
     elemento('ingles-cartao-questao').hidden = true;
     elemento('ingles-revisao-atividades').hidden = false;
     elemento('ingles-resumo-resultado').textContent =
@@ -2237,6 +2279,7 @@
     elemento('ingles-repetir').disabled = ditadoOculto(unidadeAtual);
     elemento('ingles-painel-atividades').hidden = true;
     elemento('ingles-story-time').hidden = true;
+    renderizarApoioAntesDaQuestao(null);
     atualizarPronuncia(false);
     if (ditadoOculto(unidadeAtual) && estado.ditadoEmExibicao) {
       // Hidden panels from an earlier visit must not leak dictation models into the DOM.

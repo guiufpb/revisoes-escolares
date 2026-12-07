@@ -167,6 +167,24 @@ responsável** volta à principal. Após recarga, abrir o cartão apresenta a se
 auxiliar pode ser retomada pelo painel com seu próprio progresso. Limpar remove apenas a chave da
 sessão ativa.
 
+### Apoio opcional antes da questão
+
+Em unidades de Inglês, use `apoiosAntesDasQuestoes` quando uma explicação breve ajudar a criança
+a aplicar um conceito antes de responder a questões de alternativas. Friends Activity 1 usa quatro
+trechos do alfabeto e um exemplo com letras diferentes das cobradas diretamente.
+
+- Declare `questoes` com IDs existentes, `titulo`, `instrucao` e uma lista `exemplos`.
+  Cada exemplo tem `ingles`, `rotuloAudio` e `portugues` opcional. Associe cada ID a um só bloco.
+- O apoio abre ao entrar no grupo e conserva a expansão ao navegar dentro dele. Ir à questão
+  recolhe o bloco e devolve o foco ao botão de áudio da pergunta. Retomar uma questão reabre
+  o apoio. O resumo de conclusão e o vocabulário não exibem o bloco.
+- A escuta usa `AudioRevisoes` com voz local `en-US`, por ação explícita. Pode ser repetida ou
+  interrompida. Recolher, sair da questão ou trocar a sessão cancela a escuta em curso.
+  Falha de áudio permite tentar novamente ou seguir à pergunta. O apoio tem estado apenas na tela,
+  não registra escutas nem respostas, não pontua e não libera o áudio obrigatório da pergunta.
+- Este contrato cobre exemplos textuais com áudio no fluxo de Inglês. `partes` organiza itens
+  dentro da questão e `estudoAposAcerto` oferece material em outro momento de aprendizagem.
+
 ## Correção e feedback
 
 A revisão alice-geografia-brincadeiras-lazer-outubro-2026 reutiliza mapa visual em Q13,

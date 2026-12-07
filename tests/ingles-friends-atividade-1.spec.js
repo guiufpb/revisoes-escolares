@@ -53,8 +53,8 @@ async function salvarPreRequisitos(page, perfil, audios = true, escritas = true)
   );
 }
 
-async function instalarAudioSimulado(page) {
-  await page.evaluate(() => {
+async function instalarAudioSimulado(page, concluir = true) {
+  await page.evaluate((concluir) => {
     window.__falasFriends = [];
     window.__cancelamentosFriends = 0;
     window.SpeechSynthesisUtterance = function (texto) {
@@ -76,10 +76,11 @@ async function instalarAudioSimulado(page) {
         pitch: fala.pitch,
       });
       fala.onstart?.();
-      fala.onend?.();
+      window.__ultimaFalaFriends = fala;
+      if (concluir) fala.onend?.();
     };
     window.AudioRevisoes.atualizarVozes();
-  });
+  }, concluir);
 }
 
 test.beforeEach(async ({ page }) => {
@@ -533,6 +534,7 @@ test('Desktop Amplo funciona em celular e desktops, remove a classe no legado e 
   await page.getByRole('button', { name: /Alice/ }).click();
   await page.locator('[data-materia="ingles"]').click();
   await expect(page.locator('#tela-ingles')).not.toHaveClass(/layout-desktop-amplo/);
+  await expect(page.locator('#ingles-apoio-antes-da-questao')).toHaveCount(0);
 
   const rede = [];
   await page.route(/^https?:/, (rota) => {
@@ -543,4 +545,130 @@ test('Desktop Amplo funciona em celular e desktops, remove a classe no legado e 
   await abrir(page, 'Mariana');
   await expect(page.locator('#ingles-progresso-texto')).toHaveText('0/25 áudios · 0/25 escritas');
   expect(rede).toEqual([]);
+});
+
+test('apoio do alfabeto retoma Q14 e Q16 sem modificar o progresso v1 ou reabrir uma conclusão', async ({
+  page,
+}) => {
+  await salvarPreRequisitos(page, 'mariana');
+  await salvarPreRequisitos(page, 'alice');
+  await page.evaluate(
+    ({ mariana, alice, unidadeId }) => {
+      const questoes = window.RegistroIngles.obter(unidadeId).atividades;
+      for (const [chave, quantidade] of [
+        [mariana, 13],
+        [alice, 25],
+      ]) {
+        const estado = JSON.parse(localStorage.getItem(chave));
+        const respondidas = questoes.slice(0, quantidade);
+        Object.assign(estado, {
+          questaoAtual: Math.min(quantidade, 24),
+          atividadeIniciada: true,
+          atividadeFinalizada: quantidade === 25,
+          respostasAtividades: Object.fromEntries(
+            respondidas.map((q) => [q.id, q.respostaCorreta])
+          ),
+          conferenciasAtividades: Object.fromEntries(respondidas.map((q) => [q.id, 'correta'])),
+          tentativasAtividade: quantidade,
+        });
+        localStorage.setItem(chave, JSON.stringify(estado));
+      }
+    },
+    { ...CHAVES, unidadeId: UNIDADE }
+  );
+  const estado = () => page.evaluate(() => window.InglesRevisoes.obterEstado());
+  const apoio = page.locator('#ingles-apoio-antes-da-questao');
+  const resumo = apoio.locator('summary');
+
+  await page.setViewportSize({ width: 390, height: 844 });
+  for (const numero of [14, 16]) {
+    await page.reload();
+    await instalarAudioSimulado(page);
+    await abrir(page, 'Mariana');
+    await page.getByRole('button', { name: /Continuar atividades/ }).click();
+    await expect(page.locator('#ingles-progresso-atividade')).toHaveText(
+      `Atividade ${numero} de 25`
+    );
+    await expect(resumo).toBeFocused();
+    await expect(apoio).toHaveAttribute('open', '');
+    expect(await page.evaluate(() => window.__falasFriends)).toEqual([]);
+    const antes = await estado();
+    const botoes = ['A até G', 'H até N', 'O até U', 'V até Z'];
+    for (const trecho of botoes) {
+      await apoio.getByRole('button', { name: 'Ouvir de ' + trecho }).press('Enter');
+    }
+    expect(await page.evaluate(() => window.__falasFriends)).toMatchObject([
+      { texto: 'Phrase: A, B, C, D, E, F, G.', idioma: 'en-US' },
+      { texto: 'Phrase: H, I, J, K, L, M, N.', idioma: 'en-US' },
+      { texto: 'Phrase: O, P, Q, R, S, T, U.', idioma: 'en-US' },
+      { texto: 'Phrase: V, W, X, Y, Z.', idioma: 'en-US' },
+    ]);
+    expect(await estado()).toEqual(antes);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
+      390
+    );
+    if (numero === 14) {
+      await instalarAudioSimulado(page, false);
+      const ouvir = apoio.getByRole('button', { name: 'Ouvir de A até G' });
+      const parar = apoio.getByRole('button', { name: 'Parar áudio do apoio' });
+      const status = apoio.getByRole('status');
+      await ouvir.press('Enter');
+      await expect(status).toHaveText('Reproduzindo o áudio do apoio.');
+      await parar.press('Enter');
+      await expect(ouvir).toBeFocused();
+      await expect(status).toHaveText('Áudio do apoio interrompido.');
+      await page.evaluate(() => window.__ultimaFalaFriends.onend?.());
+      await expect(status).toHaveText('Áudio do apoio interrompido.');
+
+      await ouvir.press('Enter');
+      await resumo.press('Enter');
+      await expect(apoio).not.toHaveAttribute('open');
+      await resumo.press('Enter');
+      await expect(apoio).toHaveAttribute('open', '');
+      await expect(parar).toBeDisabled();
+      await expect(status).toHaveText('Áudio do apoio interrompido.');
+      await ouvir.press('Enter');
+    }
+    await apoio.getByRole('button', { name: 'Ir à questão' }).press('Enter');
+    expect(await estado()).toEqual(antes);
+    await expect(apoio).not.toHaveAttribute('open');
+    await expect(page.locator('#ingles-ouvir-pergunta')).toBeFocused();
+    if (numero === 14) {
+      await resumo.press('Enter');
+      await expect(apoio.getByRole('status')).toHaveText('Áudio do apoio interrompido.');
+      await resumo.press('Enter');
+    }
+    await expect(page.locator('[data-alternativa-atividade-ingles]').first()).toBeEnabled();
+    if (numero === 14) {
+      await page.locator('[data-alternativa-atividade-ingles="s"]').click();
+      await page.locator('#ingles-conferir-atividade').click();
+      await page.locator('#ingles-atividade-proxima').click();
+      await expect(apoio).not.toHaveAttribute('open');
+      await page.locator('[data-alternativa-atividade-ingles="i"]').click();
+      await page.locator('#ingles-conferir-atividade').click();
+      await page.locator('#ingles-atividade-proxima').click();
+    }
+  }
+  expect(await estado()).toMatchObject({ questaoAtual: 15, tentativasAtividade: 15 });
+  await page.locator('#botao-inicio').click();
+  await abrir(page, 'Alice');
+  await page.getByRole('button', { name: /Ver resultado das atividades/ }).click();
+  await expect(page.locator('#ingles-resumo-resultado')).toContainText('25 de 25');
+  await expect(apoio).toHaveCount(0);
+  expect(await estado()).toMatchObject({ atividadeFinalizada: true, tentativasAtividade: 25 });
+
+  await page.goto(URL);
+  await salvarPreRequisitos(page, 'alice');
+  await page.evaluate((chave) => {
+    const estadoAlice = JSON.parse(localStorage.getItem(chave));
+    estadoAlice.atividadeIniciada = true;
+    estadoAlice.questaoAtual = 12;
+    localStorage.setItem(chave, JSON.stringify(estadoAlice));
+  }, CHAVES.alice);
+  await abrir(page, 'Alice');
+  await page.getByRole('button', { name: /Continuar atividades/ }).click();
+  await expect(apoio).toBeVisible();
+  await page.locator('#ingles-atividade-anterior').click();
+  await expect(page.locator('#ingles-progresso-atividade')).toHaveText('Atividade 12 de 25');
+  await expect(apoio).toHaveCount(0);
 });

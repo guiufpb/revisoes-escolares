@@ -2615,7 +2615,9 @@ validação técnica adicional por essa confirmação.
 - Dois SVGs originais representam um balão verde e uma mochila azul. Atividades visuais podem
   declarar `imagemEnunciadoAlt`; em repetições, o texto alternativo completo aparece somente na
   primeira imagem para evitar anúncio duplicado.
-- Teste direcionado: `tests/ingles-friends-atividade-1.spec.js` (6 cenários), cobrindo cadastro,
+- Q13–Q16 de Alice e Mariana oferecem apoio opcional de alfabeto, com exemplo de antes/depois e
+  quatro trechos de áudio local. Preserva as 25 atividades, chaves, pontuação e progresso v1.
+- Teste direcionado: `tests/ingles-friends-atividade-1.spec.js` (7 cenários), cobrindo cadastro,
   áudio/escrita, portão, percurso, pontuação, gabarito, isolamento, armazenamento adverso,
   lógica visual, teclado/toque, viewports, axe-core, troca para revisão legada e `file://`.
 

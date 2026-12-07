@@ -7720,7 +7720,7 @@
         }
       ],
       "gaps": ["series-individuais", "associacoes-por-arquivo"],
-      "expectedCases": 6
+      "expectedCases": 7
     },
     {
       "file": "tests/ingles-mariana-at-school-atividade-2.spec.js",
@@ -9342,6 +9342,6 @@
   ],
   "discovery": {
     "fileCount": 52,
-    "caseCount": 864
+    "caseCount": 865
   }
 }

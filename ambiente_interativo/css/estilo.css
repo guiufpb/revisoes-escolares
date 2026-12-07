@@ -6331,6 +6331,27 @@ input[id^='gramatica-resposta-geografia-brincadeiras-lazer-q30-'] {
   height: auto;
   margin: 0.6rem auto;
 }
+.apoio-antes-da-questao-ingles {
+  grid-column: 1 / -1;
+  margin-bottom: 1rem;
+  padding: 0.85rem;
+  border: 2px solid #8aa2b7;
+  border-radius: 16px;
+}
+.apoio-antes-da-questao-ingles summary {
+  cursor: pointer;
+}
+.apoio-antes-da-questao-ingles summary:focus-visible {
+  outline: 3px solid #095d91;
+  outline-offset: 3px;
+}
+.apoio-antes-da-questao-ingles .acoes-cabecalho-atividade-ingles {
+  justify-content: flex-start;
+  margin-top: 0.65rem;
+}
+.apoio-antes-da-questao-ingles button:disabled {
+  opacity: 0.6;
+}
 .ingles-interacoes .ingles-opcoes-subitem {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 160px), 1fr));
