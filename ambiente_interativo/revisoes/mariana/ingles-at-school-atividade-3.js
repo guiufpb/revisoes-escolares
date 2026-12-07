@@ -396,6 +396,41 @@
     destinatariaMensagemFinal: 'as meninas',
     mensagemFinal:
       'Meninas, great work! Vocês concluíram a Activity 3 e praticaram a história, como ajudar os outros, o som da letra a, compreensão em inglês e os cinco sentidos. Continuem assim!',
+    apoiosAntesDasQuestoes: [
+      {
+        questoes: ['q08-phonics-bag'],
+        titulo: 'Antes da questão · Compare os sons',
+        instrucao: 'Ouça o modelo e os dois sons. Preste atenção ao som do meio de cada palavra.',
+        escuta: {
+          modelo: 'cat',
+          opcoes: [
+            { palavra: 'cap', correta: true },
+            { palavra: 'cup', correta: false },
+          ],
+        },
+      },
+      {
+        questoes: ['q13-skills-take-out-ruler', 'q14-skills-put-away-book'],
+        titulo: 'Antes da questão · Tirar e guardar',
+        instrucao: 'Observe o movimento e ouça os dois comandos em inglês.',
+        exemplos: [
+          {
+            ingles: 'Take out a pen.',
+            portugues: 'Tire uma caneta de dentro do estojo.',
+            imagem: 'school-take-out-pen.svg',
+            imagemAlt: 'Uma mão tira uma caneta de dentro do estojo.',
+            rotuloAudio: 'Ouvir o comando para tirar',
+          },
+          {
+            ingles: 'Put away the ruler.',
+            portugues: 'Guarde a régua no estojo.',
+            imagem: 'school-put-away-ruler.svg',
+            imagemAlt: 'Uma mão coloca uma régua dentro do estojo.',
+            rotuloAudio: 'Ouvir o comando para guardar',
+          },
+        ],
+      },
+    ],
     grupos: [
       {
         id: 'story-values',
