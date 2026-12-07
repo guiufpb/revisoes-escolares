@@ -55,6 +55,20 @@
       'Great work! Você ouviu e escreveu os 25 itens. Agora pode começar as 25 atividades.',
     mensagemFinal:
       'Great work! Você praticou cumprimentos, nome, idade, números, alfabeto e cores em inglês.',
+    apoiosAntesDasQuestoes: [
+      {
+        questoes: ['q13-after-b', 'q14-before-t', 'q15-alphabet-sequence', 'q16-after-m'],
+        titulo: 'Antes da questão · Alfabeto',
+        instrucao:
+          'Ouça e acompanhe as letras em ordem. Em X, Y, Z, o X vem antes do Y e o Z vem depois do Y.',
+        exemplos: [
+          { ingles: 'A, B, C, D, E, F, G.', rotuloAudio: 'Ouvir de A até G' },
+          { ingles: 'H, I, J, K, L, M, N.', rotuloAudio: 'Ouvir de H até N' },
+          { ingles: 'O, P, Q, R, S, T, U.', rotuloAudio: 'Ouvir de O até U' },
+          { ingles: 'V, W, X, Y, Z.', rotuloAudio: 'Ouvir de V até Z' },
+        ],
+      },
+    ],
     grupos: [
       {
         id: 'apresentacao',

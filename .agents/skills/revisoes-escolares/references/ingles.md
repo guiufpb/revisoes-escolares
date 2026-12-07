@@ -19,6 +19,11 @@ Consulte também:
 Para estudo ativo, prática escrita, áudio obrigatório da pergunta e consolidação pós-resposta,
 consulte revisões equivalentes atuais antes de implementar.
 
+Para ensinar antes da cobrança com exemplos breves e áudio opcional, consulte
+[apoio opcional antes da questão](../../../../documentacao/ambiente-interativo/infraestrutura/QUESTIONARIOS_E_INTERACOES.md#apoio-opcional-antes-da-questão)
+e Friends Activity 1. Use o apoio quando ajudar a criança a aplicar o conceito, com exemplos
+diferentes das respostas avaliadas.
+
 Referências especialmente úteis no estado atual do projeto:
 
 - `ambiente_interativo/revisoes/mariana/ingles-at-school-atividade-2.js` para cartões de estudo,

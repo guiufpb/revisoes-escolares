@@ -158,6 +158,93 @@
     pai.appendChild(tabela);
   }
 
+  function montarApoioAntesDaQuestao(pai, dados, acoes) {
+    var apoio = document.createElement('details');
+    var titulo = document.createElement('summary');
+    var status = document.createElement('p');
+    var controles = document.createElement('div');
+    var audioAtual = null;
+    var geracao = 0;
+
+    apoio.id = 'ingles-apoio-antes-da-questao';
+    apoio.className = 'ingles-interacoes apoio-antes-da-questao-ingles';
+    apoio.open = true;
+    titulo.textContent = dados.titulo;
+    apoio.appendChild(titulo);
+    paragrafo(apoio, dados.instrucao);
+    controles.className = 'acoes-cabecalho-atividade-ingles';
+    status.setAttribute('role', 'status');
+
+    function botao(paiDoBotao, rotulo, acao) {
+      var controle = document.createElement('button');
+      controle.type = 'button';
+      controle.className = 'botao-secundario';
+      controle.textContent = rotulo;
+      controle.addEventListener('click', acao);
+      paiDoBotao.appendChild(controle);
+      return controle;
+    }
+
+    function ouvir(paiDoBotao, exemplo) {
+      var controle = botao(paiDoBotao, exemplo.rotuloAudio, function () {
+        var pedido = ++geracao;
+        audioAtual = controle;
+        parar.disabled = false;
+        acoes.ouvir(exemplo.ingles, function (detalhe) {
+          if (pedido !== geracao) return;
+          if (detalhe.fase === 'aguardando' || detalhe.fase === 'reproduzindo') {
+            status.textContent = 'Reproduzindo o áudio do apoio.';
+            return;
+          }
+          status.textContent =
+            detalhe.fase === 'concluido'
+              ? 'Você pode ouvir de novo.'
+              : detalhe.fase === 'cancelado'
+                ? 'Áudio do apoio interrompido.'
+                : 'Não foi possível ouvir o apoio. Você pode tentar de novo ou seguir à questão.';
+          if (document.activeElement === parar) controle.focus();
+          audioAtual = null;
+          parar.disabled = true;
+        });
+      });
+    }
+
+    function pararApoio() {
+      if (audioAtual) acoes.parar();
+    }
+
+    var parar = botao(controles, 'Parar áudio do apoio', pararApoio);
+    parar.disabled = true;
+    apoio.addEventListener('toggle', function () {
+      if (!apoio.open) pararApoio();
+    });
+
+    var exemplos = document.createElement('div');
+    exemplos.className = 'ingles-opcoes-subitem';
+    dados.exemplos.forEach(function (exemplo) {
+      var bloco = document.createElement('div');
+      var linha = document.createElement('p');
+      var texto = document.createElement('span');
+      texto.lang = 'en-US';
+      texto.textContent = exemplo.ingles;
+      linha.appendChild(texto);
+      if (exemplo.portugues) linha.append(' · ', exemplo.portugues);
+      bloco.appendChild(linha);
+      ouvir(bloco, exemplo);
+      exemplos.appendChild(bloco);
+    });
+    apoio.appendChild(exemplos);
+
+    botao(controles, 'Ir à questão', function () {
+      pararApoio();
+      apoio.open = false;
+      acoes.focarQuestao();
+    });
+    apoio.append(controles, status);
+    pai.prepend(apoio);
+    return { titulo: titulo, parar: pararApoio };
+  }
+
   function montar(pai, unidade, questao, resposta, configuracao) {
     pai.replaceChildren();
     pai.classList.add('ingles-interacoes');
@@ -430,6 +517,7 @@
     assinatura: assinatura,
     resumo: resumo,
     montar: montar,
+    montarApoioAntesDaQuestao: montarApoioAntesDaQuestao,
     tabela: tabela,
     enriquecimentos: enriquecimentos,
   };
