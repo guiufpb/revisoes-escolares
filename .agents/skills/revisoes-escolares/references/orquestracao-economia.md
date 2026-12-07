@@ -70,6 +70,10 @@ reutilizável, o modo econômico deixa de prevalecer. Amplie a investigação, m
 afetadas, justifique a mudança, avalie regressão e compatibilidade, considere auditoria e siga os
 gatilhos completos de `AGENTS.md`.
 
+Para essas mudanças, siga obrigatoriamente o procedimento de
+[descoberta seletiva entre worktrees (GOV.WT.1-C)](../../../../documentacao/ambiente-interativo/infraestrutura/WORKTREES_CATALOGO_E_ENTREGA_LOCAL.md#descoberta-seletiva-entre-worktrees-govwt1-c),
+que também rege a avaliação de melhorias transversais candidatas à integração antecipada.
+
 ## Matriz Sol/Terra/Luna
 
 ### Sol

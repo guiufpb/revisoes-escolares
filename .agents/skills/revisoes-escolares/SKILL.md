@@ -104,6 +104,11 @@ Leia `references/orquestracao-economia.md` para os criterios de risco e subagent
 
 ## 6. Escolha a infraestrutura antes de criar algo novo
 
+Para tarefas estruturais, capacidades compartilhadas ou criação/evolução de infraestrutura,
+consulte obrigatoriamente o procedimento de
+[descoberta seletiva entre worktrees (GOV.WT.1-C)](../../../documentacao/ambiente-interativo/infraestrutura/WORKTREES_CATALOGO_E_ENTREGA_LOCAL.md#descoberta-seletiva-entre-worktrees-govwt1-c),
+incluindo a avaliação de melhorias transversais candidatas à integração antecipada.
+
 Consulte primeiro o inventario e uma revisao equivalente. Depois roteie:
 
 - **Matematica visual/manipulativa ou digitada/tabuada**: `references/matematica.md`.

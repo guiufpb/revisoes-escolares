@@ -28,6 +28,72 @@ Uma worktree nova prepara os PDFs sintéticos de regressão pelo mecanismo ofici
 [Testes e validação real](TESTES_E_VALIDACAO_REAL.md#pdfs-sintéticos-e-preparo-reproduzível).
 Não use cópia automática de materiais escolares privados como dependência da suíte.
 
+## Descoberta seletiva entre worktrees (GOV.WT.1-C)
+
+Este procedimento é obrigatório para mudanças estruturais, ampliação de capacidades
+compartilhadas e criação ou evolução de infraestrutura. Uma inclusão declarativa simples,
+com equivalente conhecido e suficiente, conserva o fluxo econômico existente. Se o alcance
+passar a exigir mudança compartilhada, aplique o procedimento antes da implementação.
+
+1. Confira a atualidade da base técnica e da skill, suas referências Git, pendências e
+   capacidades efetivamente disponíveis. Registre diferenças relevantes em relação à base
+   oficial identificada no preflight.
+2. Obtenha os metadados de `git worktree list --porcelain`, sem percorrer recursivamente
+   as cópias. Preserve a interpretação dos campos e dos caminhos informados pelo Git.
+3. Produza em memória um resumo compacto, com uma linha por worktree, ordenado por caminho
+   em ordem ordinal determinística. Inclua caminho, branch ou HEAD destacado, SHA do HEAD
+   e condições relevantes presentes no retorno, como bare, locked e prunable. Mantenha os
+   motivos informados pelo Git e as ausências explícitas. Não acrescente capacidades ou
+   homologações inferidas desses metadados.
+4. Selecione inicialmente até cinco candidatas pela relevância para a tarefa. Registre
+   o critério de seleção, considerando os indícios conhecidos de conteúdo, contratos e
+   infraestrutura. Não é necessário preencher cinco posições quando menos forem suficientes.
+5. Leia somente os arquivos, contratos, documentação e evidências necessários nas candidatas
+   selecionadas. Evite carregar integralmente relatórios extensos ou inventariar seus conteúdos
+   privados. Metadados Git não comprovam automaticamente a existência de uma capacidade.
+6. Justifique eventual ampliação com a lacuna concreta encontrada, as novas candidatas
+   ou fontes necessárias e o alcance adicional da consulta.
+7. Registre procedência, arquivos e contratos, dependências, compatibilidade com a base
+   oficial, maturidade, validação humana conhecida e alcance das verificações disponíveis.
+8. Distinga conteúdo commitado, alterações locais e o snapshot efetivamente homologado,
+   incluindo a identificação e as limitações de suas evidências. Um HEAD ou uma declaração
+   documental isolada não comprova que os bytes locais atuais foram testados.
+9. Priorize reaproveitamento seguro antes de desenvolver infraestrutura. Descreva o menor
+   conjunto compatível e a validação necessária antes de propor sua incorporação.
+
+O resumo é uma apresentação operacional dos metadados do Git. Este procedimento não pressupõe
+uma CLI própria de inventário compacto ou um serviço automático de descoberta na base oficial.
+Os caminhos e registros de máquina permanecem privados, conforme as regras do catálogo.
+
+Use os mecanismos ORG somente dentro dos contratos disponíveis na cópia consultada.
+O [inventário ORG.4B–4D](../../../validacao/INVENTARIO_SEGURO.md) inspeciona caminhos explícitos,
+sem enumerar diretórios. O [leitor ORG.5A](../../../validacao/REGISTRO_WORKTREES.md) consulta
+registros privados opcionais, cuja ausência conserva o desconhecimento. O
+[adaptador ORG.6A](../../../validacao/INTEGRACAO_EVIDENCIAS.md) converte relatórios em evidências
+em memória. O [reconhecedor ORG.6B](../../../validacao/CLASSIFICADOR_SINTETICO.md) permanece
+restrito à classe sintética de seu contrato. Nenhum desses alcances deve ser ampliado por
+inferência para provar capacidades de worktrees reais.
+
+A descoberta não autoriza copiar, alterar, integrar ou excluir trabalhos de outras worktrees.
+As autorizações e a precedência de `AGENTS.md` continuam aplicáveis.
+
+### Melhorias transversais candidatas à integração antecipada
+
+Durante a descoberta, identifique e registre melhorias independentes, maduras e homologadas
+que possam beneficiar outras frentes antes da integração completa da origem. Avalie o benefício
+transversal, a procedência e as evidências do snapshot homologado, o menor conjunto de arquivos
+e dependências, a compatibilidade com a base oficial, os riscos de regressão e a validação
+proporcional ao alcance. Confirme a independência de funcionalidades experimentais incompletas.
+
+O reaproveitamento da contenção de concorrência Node nas etapas VAL.LAB.3d/3e/4a/4b/4e é uma
+referência histórica desse princípio. Suas medições pertencem aos ambientes e snapshots
+observados e não constituem garantia universal de desempenho ou eliminação de timeouts.
+O comando vigente e os critérios de validação permanecem em
+[Testes e validação real](TESTES_E_VALIDACAO_REAL.md#contenção-de-recursos-na-suíte-node).
+
+A identificação de uma candidata não autoriza transplante de código, staging, commit, push,
+PR ou merge. Registre a proposta e obtenha a autorização aplicável antes da incorporação.
+
 ## Launcher, servidor e pronúncia
 
 O [launcher principal](../../../abrir_ambiente_interativo.bat) e o
