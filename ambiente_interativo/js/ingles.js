@@ -310,10 +310,11 @@
 
     var controle = window.InglesInteracoes.montarApoioAntesDaQuestao(
       elemento('ingles-conteudo-questao'),
+      unidadeAtual,
       dados,
       {
-        ouvir: function (texto, aoEstado) {
-          ouvirApoio(texto, 'en-US', 'frase', aoEstado);
+        ouvir: function (texto, unidade, aoEstado) {
+          ouvirApoio(texto, 'en-US', unidade, aoEstado);
         },
         parar: function () {
           window.AudioRevisoes.parar({ origem: 'ingles-apoio' });

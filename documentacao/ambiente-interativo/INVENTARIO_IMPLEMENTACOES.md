@@ -2671,6 +2671,18 @@ Unidade: `at-school-atividade-2`.
 
 ### Mariana — At School · Atividade 3
 
+- Apoios Q8/Q13–Q14 integrados sobre a base da PR #77. Global local de 07/12/2026,
+  das 06h45 às 07h46 (Fortaleza), com saída 0: 1.811/1.811 Node e 867/867 Playwright.
+  Zero falhas, retries, skips, flaky, interrupções, cancelamentos ou timeouts. Reporter completo,
+  sem erros e com fontes e artefatos estáveis. As 1.018 entradas de fontes e artefatos do inventário
+  pré/pós conservaram seus hashes. Evidências privadas em
+  `tmp/validacao/2026-12-07T09-48-41-737Z-5fcda08c-3237-4f62-95f6-00cdecbba4b7/run.json`
+  e `output/apoios-at-school-validacao/conferencia-final.json`.
+  Direcionados: 38 aprovações na rodada inicial; a expectativa nova sobre voltar a uma questão
+  concluída foi corrigida para respeitar a consolidação pós-resposta, e os dois cenários alterados
+  passaram na rechecagem. Esta anotação documental é posterior à global.
+  A audição humana de fonética continua pendente.
+
 - Revisão exclusiva da Mariana com **17 itens obrigatórios de áudio e transcrição** em quatro
   grupos: Story & Values, Phonics · Letter A, Senses e Create That!. O questionário permanece
   bloqueado até 17/17 áudios e 17/17 escritas corretas.
@@ -2728,7 +2740,11 @@ Unidade: `at-school-atividade-2`.
   retirar/guardar, os cinco sentidos e as seis cenas da Story Time. Assets existentes de objetos
   escolares e de abrir o livro foram reutilizados. Nenhum PDF, OCR, print escolar ou recurso
   remoto foi incorporado.
-- Teste direcionado: `tests/ingles-mariana-at-school-atividade-3.spec.js` (17 cenários), cobrindo
+- Q8 inclui prática opcional de comparação do som de `cat`, `cap` e `cup`, com três escutas
+  completas antes da escolha. Q13–Q14 oferecem exemplos bilíngues ilustrados de retirar e guardar,
+  reutilizando imagens locais. Os apoios não alteram o progresso, a pontuação nem a trava da
+  pergunta. A audição humana continua pendente.
+- Teste direcionado: `tests/ingles-mariana-at-school-atividade-3.spec.js` (19 cenários), cobrindo
   cadastro, perfil, portão de estudo, Story Time antes das perguntas, seis cenas, conteúdo de
   Q1–Q7, áudio bilíngue sem autoplay, navegação e recarga, consulta sem perda de estado, escrita
   corrigível, áudio obrigatório, consolidação bilíngue, refazer, limpeza seletiva, armazenamento

@@ -170,11 +170,17 @@ sessão ativa.
 ### Apoio opcional antes da questão
 
 Em unidades de Inglês, use `apoiosAntesDasQuestoes` quando uma explicação breve ajudar a criança
-a aplicar um conceito antes de responder a questões de alternativas. Friends Activity 1 usa quatro
-trechos do alfabeto e um exemplo com letras diferentes das cobradas diretamente.
+a aplicar um conceito antes de responder a questões de alternativas. Friends Activity 1 usa
+trechos de alfabeto. At School Activity 3 compara vogais e ilustra comandos antes da avaliação.
 
-- Declare `questoes` com IDs existentes, `titulo`, `instrucao` e uma lista `exemplos`.
-  Cada exemplo tem `ingles`, `rotuloAudio` e `portugues` opcional. Associe cada ID a um só bloco.
+- Declare `questoes` com IDs existentes, `titulo`, `instrucao` e um formato por bloco. Associe cada
+  ID a um só bloco.
+- Em `exemplos`, cada item tem `ingles`, `rotuloAudio` e, opcionalmente, `portugues` e `imagem`.
+  Use imagem local com `imagemAlt` descritivo e exemplos que ensinem sem mostrar a resposta avaliada.
+- Em `escuta`, declare `modelo` e duas `opcoes` com `palavra` e exatamente uma `correta: true`.
+  O apoio usa rótulos neutros e pode inverter a ordem dos sons. A escolha libera depois de ouvir
+  até o fim o modelo e as duas opções. Repetir, interromper ou falhar não conta outra escuta.
+  O feedback identifica o par sonoro após a escolha e vale apenas para a prática.
 - O apoio abre ao entrar no grupo e conserva a expansão ao navegar dentro dele. Ir à questão
   recolhe o bloco e devolve o foco ao botão de áudio da pergunta. Retomar uma questão reabre
   o apoio. O resumo de conclusão e o vocabulário não exibem o bloco.
@@ -182,8 +188,8 @@ trechos do alfabeto e um exemplo com letras diferentes das cobradas diretamente.
   interrompida. Recolher, sair da questão ou trocar a sessão cancela a escuta em curso.
   Falha de áudio permite tentar novamente ou seguir à pergunta. O apoio tem estado apenas na tela,
   não registra escutas nem respostas, não pontua e não libera o áudio obrigatório da pergunta.
-- Este contrato cobre exemplos textuais com áudio no fluxo de Inglês. `partes` organiza itens
-  dentro da questão e `estudoAposAcerto` oferece material em outro momento de aprendizagem.
+- Este contrato se aplica ao motor de Inglês. `partes` organiza itens dentro da questão e
+  `estudoAposAcerto` oferece material em outro momento de aprendizagem.
 
 ## Correção e feedback
 

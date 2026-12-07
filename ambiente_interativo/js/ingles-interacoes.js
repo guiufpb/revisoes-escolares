@@ -158,7 +158,7 @@
     pai.appendChild(tabela);
   }
 
-  function montarApoioAntesDaQuestao(pai, dados, acoes) {
+  function montarApoioAntesDaQuestao(pai, unidade, dados, acoes) {
     var apoio = document.createElement('details');
     var titulo = document.createElement('summary');
     var status = document.createElement('p');
@@ -185,23 +185,26 @@
       return controle;
     }
 
-    function ouvir(paiDoBotao, exemplo) {
-      var controle = botao(paiDoBotao, exemplo.rotuloAudio, function () {
+    function ouvir(paiDoBotao, rotulo, texto, unidadeAudio, aoOuvir) {
+      var controle = botao(paiDoBotao, rotulo, function () {
         var pedido = ++geracao;
         audioAtual = controle;
         parar.disabled = false;
-        acoes.ouvir(exemplo.ingles, function (detalhe) {
+        acoes.ouvir(texto, unidadeAudio, function (detalhe) {
           if (pedido !== geracao) return;
           if (detalhe.fase === 'aguardando' || detalhe.fase === 'reproduzindo') {
             status.textContent = 'Reproduzindo o áudio do apoio.';
             return;
           }
-          status.textContent =
-            detalhe.fase === 'concluido'
-              ? 'Você pode ouvir de novo.'
-              : detalhe.fase === 'cancelado'
-                ? 'Áudio do apoio interrompido.'
-                : 'Não foi possível ouvir o apoio. Você pode tentar de novo ou seguir à questão.';
+          var concluido = detalhe.fase === 'concluido';
+          var escolhaLiberada = concluido && aoOuvir && aoOuvir();
+          status.textContent = concluido
+            ? escolhaLiberada
+              ? 'Agora escolha Som 1 ou Som 2. Você também pode ouvir de novo.'
+              : 'Você pode ouvir de novo.'
+            : detalhe.fase === 'cancelado'
+              ? 'Áudio do apoio interrompido.'
+              : 'Não foi possível ouvir o apoio. Você pode tentar de novo ou seguir à questão.';
           if (document.activeElement === parar) controle.focus();
           audioAtual = null;
           parar.disabled = true;
@@ -219,21 +222,31 @@
       if (!apoio.open) pararApoio();
     });
 
-    var exemplos = document.createElement('div');
-    exemplos.className = 'ingles-opcoes-subitem';
-    dados.exemplos.forEach(function (exemplo) {
-      var bloco = document.createElement('div');
-      var linha = document.createElement('p');
-      var texto = document.createElement('span');
-      texto.lang = 'en-US';
-      texto.textContent = exemplo.ingles;
-      linha.appendChild(texto);
-      if (exemplo.portugues) linha.append(' · ', exemplo.portugues);
-      bloco.appendChild(linha);
-      ouvir(bloco, exemplo);
-      exemplos.appendChild(bloco);
-    });
-    apoio.appendChild(exemplos);
+    if (dados.escuta) {
+      montarComparacaoSonora(apoio, dados.escuta, ouvir);
+    } else {
+      var exemplos = document.createElement('div');
+      exemplos.className = 'ingles-opcoes-subitem';
+      dados.exemplos.forEach(function (exemplo) {
+        var bloco = document.createElement('div');
+        var linha = document.createElement('p');
+        var texto = document.createElement('span');
+        texto.lang = 'en-US';
+        texto.textContent = exemplo.ingles;
+        linha.appendChild(texto);
+        if (exemplo.portugues) linha.append(' · ', exemplo.portugues);
+        bloco.appendChild(linha);
+        if (exemplo.imagem) {
+          var figura = document.createElement('img');
+          figura.src = imagem(exemplo.imagem, unidade);
+          figura.alt = exemplo.imagemAlt;
+          bloco.appendChild(figura);
+        }
+        ouvir(bloco, exemplo.rotuloAudio, exemplo.ingles, 'frase');
+        exemplos.appendChild(bloco);
+      });
+      apoio.appendChild(exemplos);
+    }
 
     botao(controles, 'Ir à questão', function () {
       pararApoio();
@@ -243,6 +256,54 @@
     apoio.append(controles, status);
     pai.prepend(apoio);
     return { titulo: titulo, parar: pararApoio };
+  }
+
+  function montarComparacaoSonora(apoio, escuta, ouvir) {
+    var escolha = document.createElement('fieldset');
+    var legenda = document.createElement('legend');
+    var audios = document.createElement('div');
+    var feedback = document.createElement('p');
+    var ouvidos = new Set();
+    var opcoes = escuta.opcoes.slice();
+    if (Math.random() < 0.5) opcoes.reverse();
+    legenda.textContent = 'Qual tem o mesmo som do meio que o modelo?';
+    escolha.appendChild(legenda);
+    escolha.disabled = true;
+    feedback.setAttribute('role', 'status');
+
+    function registrarEscuta(indice) {
+      ouvidos.add(indice);
+      escolha.disabled = ouvidos.size !== opcoes.length + 1;
+      return !escolha.disabled;
+    }
+
+    audios.className = 'acoes-cabecalho-atividade-ingles';
+    ouvir(audios, 'Ouvir o modelo', escuta.modelo, 'palavra', function () {
+      return registrarEscuta(-1);
+    });
+    opcoes.forEach(function (opcao, indice) {
+      var rotulo = 'Som ' + (indice + 1);
+      ouvir(audios, 'Ouvir ' + rotulo.toLowerCase(), opcao.palavra, 'palavra', function () {
+        return registrarEscuta(indice);
+      });
+      var botao = document.createElement('button');
+      botao.type = 'button';
+      botao.className = 'botao-secundario';
+      botao.textContent = rotulo;
+      botao.addEventListener('click', function () {
+        feedback.textContent = opcao.correta ? 'Isso! ' : 'Compare mais uma vez. ';
+        var modelo = document.createElement('span');
+        var correta = document.createElement('span');
+        modelo.lang = correta.lang = 'en-US';
+        modelo.textContent = escuta.modelo;
+        correta.textContent = opcoes.find(function (item) {
+          return item.correta;
+        }).palavra;
+        feedback.append(modelo, ' e ', correta, ' têm o mesmo som no meio.');
+      });
+      escolha.appendChild(botao);
+    });
+    apoio.append(audios, escolha, feedback);
   }
 
   function montar(pai, unidade, questao, resposta, configuracao) {

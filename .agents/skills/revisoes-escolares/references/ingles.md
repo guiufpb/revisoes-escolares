@@ -21,8 +21,8 @@ consulte revisões equivalentes atuais antes de implementar.
 
 Para ensinar antes da cobrança com exemplos breves e áudio opcional, consulte
 [apoio opcional antes da questão](../../../../documentacao/ambiente-interativo/infraestrutura/QUESTIONARIOS_E_INTERACOES.md#apoio-opcional-antes-da-questão)
-e Friends Activity 1. Use o apoio quando ajudar a criança a aplicar o conceito, com exemplos
-diferentes das respostas avaliadas.
+e os exemplos de Friends Activity 1 e At School Activity 3. Use exemplos diferentes das respostas
+avaliadas e confirme também a distinção dos sons na audição humana quando houver fonética.
 
 Referências especialmente úteis no estado atual do projeto:
 

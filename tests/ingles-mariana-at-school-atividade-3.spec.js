@@ -375,6 +375,7 @@ test('isola Mariana e Alice, permite salto puro e segue Q12 até Q13 sem pré-re
   await expect(page.locator('#ingles-atividade-proxima')).toBeEnabled();
   await page.locator('#ingles-atividade-proxima').click();
   await expect(page.locator('#ingles-progresso-atividade')).toHaveText('Atividade 13 de 25');
+  await expect(page.locator('#ingles-apoio-antes-da-questao').getByRole('img')).toHaveCount(2);
 
   await page.locator('#ingles-modo-responsavel-sessao').selectOption('mariana');
   await expect(page.locator('#ingles-progresso-revisao-pos-resposta')).toHaveText(
@@ -1036,6 +1037,164 @@ test('Activity 2 preserva chave, etapa de 25 itens e título para Mariana', asyn
   await page.locator('#abrir-ingles-at-school-atividade-2').click();
   await page.getByRole('button', { name: 'Ver resultado das atividades →' }).click();
   await expect(page.getByRole('heading', { name: 'Uma mensagem para Mariana' })).toBeVisible();
+});
+
+test('prática de escuta Q8 usa rótulos neutros, aceita repetição e cancela sem gravar progresso', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await salvarPreRequisitos(page);
+  await page.evaluate((chave) => {
+    const estado = JSON.parse(localStorage.getItem(chave));
+    estado.questaoAtual = 7;
+    estado.atividadeIniciada = true;
+    localStorage.setItem(chave, JSON.stringify(estado));
+  }, CHAVE);
+  await page.reload();
+  await instalarAudioControlado(page);
+  await abrir(page);
+  await page.getByRole('button', { name: /Continuar atividades/ }).click();
+  const apoio = page.locator('#ingles-apoio-antes-da-questao');
+  const alternativas = page.locator('[data-alternativa-atividade-ingles]');
+  const modelo = apoio.getByRole('button', { name: 'Ouvir o modelo' });
+  const antes = await page.evaluate(() => window.InglesRevisoes.obterEstado());
+  await expect(apoio.locator('summary')).toBeFocused();
+  await expect(apoio).not.toContainText(/\b(cat|cap|cup)\b/i);
+  await expect(apoio.locator('[title], [aria-label]')).toHaveCount(0);
+  expect(await page.evaluate(() => window.__falasActivity3)).toEqual([]);
+
+  await modelo.press('Enter');
+  await apoio.getByRole('button', { name: 'Parar áudio do apoio' }).press('Space');
+  await expect(modelo).toBeFocused();
+  await concluirUltimoAudio(page);
+  await expect(apoio.getByRole('button', { name: 'Som 1', exact: true })).toBeDisabled();
+  await modelo.click();
+  expect(await page.evaluate(() => window.__falasActivity3.at(-1))).toMatchObject({
+    text: 'Word: cat',
+    lang: 'en-US',
+  });
+  await concluirUltimoAudio(page);
+  const primeiraEscolha = apoio.getByRole('button', { name: 'Som 1', exact: true });
+  await expect(primeiraEscolha).toBeDisabled();
+  const palavras = [];
+  for (const numero of [1, 2]) {
+    await apoio.getByRole('button', { name: `Ouvir som ${numero}` }).click();
+    palavras.push(await page.evaluate(() => window.__falasActivity3.at(-1).text));
+    await concluirUltimoAudio(page);
+    if (numero === 1) await expect(primeiraEscolha).toBeDisabled();
+  }
+  await expect(primeiraEscolha).toBeEnabled();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
+  expect(palavras.toSorted()).toEqual(['Word: cap', 'Word: cup']);
+  await expect(apoio).not.toContainText(/\b(cat|cap|cup)\b/i);
+  const certa = palavras.indexOf('Word: cap') + 1;
+  await apoio.getByRole('button', { name: `Som ${certa}`, exact: true }).press('Enter');
+  await expect(apoio).toContainText('Isso! cat e cap têm o mesmo som no meio.');
+  await expect(alternativas.first()).toBeDisabled();
+  expect(await page.evaluate(() => window.InglesRevisoes.obterEstado())).toEqual(antes);
+
+  await modelo.click();
+  const cancelamentos = await page.evaluate(() => window.__cancelamentosActivity3);
+  await page.locator('[data-grupo-ingles="senses"]').click();
+  await expect(apoio).toHaveCount(0);
+  expect(await page.evaluate(() => window.__cancelamentosActivity3)).toBe(cancelamentos + 1);
+  await concluirUltimoAudio(page);
+  await page.getByRole('button', { name: /Continuar atividades/ }).click();
+  await expect(apoio.getByRole('button', { name: 'Som 1', exact: true })).toBeDisabled();
+  await expect(alternativas.first()).toBeDisabled();
+
+  await apoio.getByRole('button', { name: 'Ir à questão' }).click();
+  await expect(page.locator('#ingles-ouvir-pergunta')).toBeFocused();
+  await ouvirPergunta(page);
+  await expect(alternativas.first()).toBeEnabled();
+  await page.locator('[data-alternativa-atividade-ingles="bag"]').click();
+  await page.locator('#ingles-conferir-atividade').click();
+  await concluirRevisao(page);
+  await page.locator('#ingles-atividade-proxima').click();
+  await expect(apoio).toHaveCount(0);
+  expect(await page.evaluate(() => window.InglesRevisoes.obterEstado())).toMatchObject({
+    questaoAtual: 8,
+    tentativasAtividade: 1,
+    respostasAtividades: { 'q08-phonics-bag': 'bag' },
+    perguntasOuvidasAtividades: ['q08-phonics-bag'],
+  });
+});
+
+test('retoma Q14 e a conclusão v1 em sessões separadas mesmo quando o áudio do apoio falha', async ({
+  page,
+}) => {
+  await salvarPreRequisitos(page);
+  await page.evaluate(
+    ({ chave, alice, unidadeId }) => {
+      const estado = JSON.parse(localStorage.getItem(chave));
+      const questoes = window.RegistroIngles.obter(unidadeId).atividades;
+      for (const [destino, respondidas] of [
+        [chave, questoes.slice(0, 13)],
+        [alice, questoes],
+      ]) {
+        const respostas = Object.fromEntries(respondidas.map((q) => [q.id, q.respostaCorreta]));
+        localStorage.setItem(
+          destino,
+          JSON.stringify({
+            ...estado,
+            questaoAtual: Math.min(respondidas.length, 24),
+            atividadeIniciada: true,
+            atividadeFinalizada: respondidas.length === 25,
+            perguntasOuvidasAtividades: Object.keys(respostas),
+            respostasAtividades: respostas,
+            conferenciasAtividades: Object.fromEntries(respondidas.map((q) => [q.id, 'correta'])),
+            revisoesPosRespostaConcluidas: respostas,
+            tentativasAtividade: respondidas.length,
+          })
+        );
+      }
+    },
+    { chave: CHAVE, alice: CHAVE_ALICE, unidadeId: UNIDADE }
+  );
+  await page.reload();
+  await instalarAudioControlado(page);
+  await abrir(page);
+  await page.getByRole('button', { name: /Continuar atividades/ }).click();
+  const apoio = page.locator('#ingles-apoio-antes-da-questao');
+  const antes = await page.evaluate(() => window.InglesRevisoes.obterEstado());
+  await expect(page.locator('#ingles-progresso-atividade')).toHaveText('Atividade 14 de 25');
+  await expect(apoio.getByRole('img')).toHaveCount(2);
+  await expect(apoio).toContainText('Take out a pen. · Tire uma caneta de dentro do estojo.');
+  await expect(apoio).toContainText('Put away the ruler. · Guarde a régua no estojo.');
+  await expect
+    .poll(() =>
+      apoio.getByRole('img').evaluateAll((imgs) => imgs.every((img) => img.naturalWidth > 0))
+    )
+    .toBe(true);
+  await apoio.getByRole('button', { name: 'Ouvir o comando para tirar' }).click();
+  expect(await page.evaluate(() => window.__falasActivity3.at(-1))).toMatchObject({
+    text: 'Phrase: Take out a pen.',
+    lang: 'en-US',
+  });
+  await page.evaluate(() => window.__falasActivity3.at(-1).onerror());
+  await expect(apoio).toContainText('Não foi possível ouvir o apoio');
+  await apoio.getByRole('button', { name: 'Ouvir o comando para guardar' }).click();
+  await concluirUltimoAudio(page);
+  await expect(page.locator('[data-alternativa-atividade-ingles]').first()).toBeDisabled();
+  expect(await page.evaluate(() => window.InglesRevisoes.obterEstado())).toEqual(antes);
+
+  await apoio.getByRole('button', { name: 'Ouvir o comando para tirar' }).click();
+  await page.keyboard.press('Control+Alt+R');
+  await page.locator('#ingles-modo-responsavel-sessao').selectOption('alice');
+  await concluirUltimoAudio(page);
+  await expect(page.locator('#ingles-resumo-resultado')).toHaveText(
+    'Alice, você acertou 25 de 25 atividades.'
+  );
+  await expect(apoio).toHaveCount(0);
+  expect(await page.evaluate(() => window.InglesRevisoes.obterEstado())).toMatchObject({
+    atividadeFinalizada: true,
+    tentativasAtividade: 25,
+  });
+  await page.locator('#ingles-modo-responsavel-sessao').selectOption('mariana');
+  await expect(apoio).toHaveAttribute('open', '');
+  await expect(apoio).not.toContainText('Reproduzindo o áudio do apoio.');
+  const restaurado = await page.evaluate(() => window.InglesRevisoes.obterEstado());
+  expect(restaurado).toEqual({ ...antes, atualizadoEm: restaurado.atualizadoEm });
 });
 
 test('funciona em toque, desktops, axe-core e file sem rede', async ({ page, browser }) => {
