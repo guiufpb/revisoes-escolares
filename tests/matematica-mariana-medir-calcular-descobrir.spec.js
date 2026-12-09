@@ -227,8 +227,7 @@ test('008=8, retorno, edição invalida conferência/consolidação sem duplicar
 });
 
 test('questão mista persistida e zero diferente de vazio em Q17d', async ({ page }) => {
-  await abrir(page);
-  await ate(page, 16);
+  await prepararQuestaoSintetica(page, 16);
   await responder(page, 16);
   await page.reload();
   await abrir(page, false);

@@ -1,5 +1,22 @@
 # Inventário de implementações do projeto
 
+## PR #78 — preparação pontual do teste de Q17 (09/12/2026)
+
+- O teste de questão mista/zero usa `prepararQuestaoSintetica(page, 16)` já existente para
+  preparar Q1–Q15. Preserva preenchimento de Q16, recarga/restauração, transição a Q17, vazio,
+  `000`, 17 pontos e todas as demais asserções. O percurso independente de 30 questões permanece.
+- A falha Linux ocorreu ao atingir 30 s depois de 23,714 s no percurso preparatório. A causa
+  observada foi orçamento acumulado de ações e esperas de estabilidade visual.
+- Reproduções locais, sem retries: antes, 7,665 s no caso; depois, 5,482 s no isolado e 4,472 s
+  no arquivo completo. Tempos totais Playwright de 15,627 s, 12,676 s e 195,399 s, respectivamente.
+  Caso isolado 1/1 e arquivo completo 48/48, sem falhas, retries, skips ou timeouts.
+- Build, formatação, lint, manifesto e diff aprovados. A global local anterior (1.811/867) conserva
+  seu alcance histórico. A correção modifica apenas a preparação do teste e este registro, sem
+  alteração de código da aplicação. O diagnóstico delimitou a falha; as verificações locais
+  direcionadas atendem à política proporcional do AGENTS.md. A global obrigatória da CI verificará
+  o novo commit antes de qualquer merge.
+- Confirmações humanas de 07/12 para Friends e At School estão nas respectivas entradas abaixo.
+
 ## Contenção de concorrência Node — 06/12/2026
 
 - Incorporada somente a opção `--test-concurrency=4` em `test:validacao`, reutilizando
@@ -2596,6 +2613,9 @@ validação técnica adicional por essa confirmação.
 
 ### Alice e Mariana — Friends · Atividade 1
 
+- Em 07/12/2026, o responsável confirmou o funcionamento dos apoios Q13–Q16, a reprodução
+  correta das 26 letras no Firefox, interrupção, repetição e recolhimento.
+
 - Uma única unidade declarativa compartilhada oferece o mesmo conteúdo, as mesmas 25 questões,
   o mesmo gabarito e a mesma progressão pedagógica aos dois perfis. IDs, chaves, respostas,
   conferências, pontos, conclusão e limpeza permanecem separados para Alice e Mariana.
@@ -2671,6 +2691,9 @@ Unidade: `at-school-atividade-2`.
 
 ### Mariana — At School · Atividade 3
 
+- Em 07/12/2026, o responsável confirmou validação humana satisfatória dos apoios Q8, Q13 e Q14.
+  O relato tem esse alcance e complementa a validação automatizada.
+
 - Apoios Q8/Q13–Q14 integrados sobre a base da PR #77. Global local de 07/12/2026,
   das 06h45 às 07h46 (Fortaleza), com saída 0: 1.811/1.811 Node e 867/867 Playwright.
   Zero falhas, retries, skips, flaky, interrupções, cancelamentos ou timeouts. Reporter completo,
@@ -2681,7 +2704,7 @@ Unidade: `at-school-atividade-2`.
   Direcionados: 38 aprovações na rodada inicial; a expectativa nova sobre voltar a uma questão
   concluída foi corrigida para respeitar a consolidação pós-resposta, e os dois cenários alterados
   passaram na rechecagem. Esta anotação documental é posterior à global.
-  A audição humana de fonética continua pendente.
+  A pendência humana registrada nesta etapa foi posteriormente atendida pela confirmação de 07/12 acima.
 
 - Revisão exclusiva da Mariana com **17 itens obrigatórios de áudio e transcrição** em quatro
   grupos: Story & Values, Phonics · Letter A, Senses e Create That!. O questionário permanece
@@ -2743,7 +2766,7 @@ Unidade: `at-school-atividade-2`.
 - Q8 inclui prática opcional de comparação do som de `cat`, `cap` e `cup`, com três escutas
   completas antes da escolha. Q13–Q14 oferecem exemplos bilíngues ilustrados de retirar e guardar,
   reutilizando imagens locais. Os apoios não alteram o progresso, a pontuação nem a trava da
-  pergunta. A audição humana continua pendente.
+  pergunta. A confirmação humana de 07/12 está registrada acima.
 - Teste direcionado: `tests/ingles-mariana-at-school-atividade-3.spec.js` (19 cenários), cobrindo
   cadastro, perfil, portão de estudo, Story Time antes das perguntas, seis cenas, conteúdo de
   Q1–Q7, áudio bilíngue sem autoplay, navegação e recarga, consulta sem perda de estado, escrita
