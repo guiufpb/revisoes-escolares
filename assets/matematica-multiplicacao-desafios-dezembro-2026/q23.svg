@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="91" viewBox="0 0 420 91" role="img" aria-labelledby="titulo descricao">
+<title id="titulo">Uma pera, uma maçã e uma banana ilustram os três tipos de fruta da lista</title>
+<desc id="descricao">Uma pera, uma maçã e uma banana ilustram os três tipos de fruta da lista.</desc>
+<defs><marker id="arrow" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#20354e"/></marker></defs>
+<rect x="1" y="1" width="418" height="89" rx="14" fill="#f7fbff" stroke="#b8cde1" stroke-width="1.4"/>
+<g font-family="system-ui, sans-serif" fill="#20354e">
+<g transform="translate(47 14)"><path d="M14 9q8-2 8 7q8 4 5 10q-2 4-12 4Q3 30 3 24q0-4 8-9q0-5 3-6Z" fill="#b5da7c" stroke="#20354e" stroke-width="1.3"/><path d="M15 10l3-6" stroke="#20354e" stroke-width="2"/></g><text x="62" y="68" font-size="18" font-weight="650" text-anchor="middle">pera</text><g transform="translate(183 14)"><path d="M15 11C1 6 0 18 5 25s9 5 10 3c3 2 7 3 11-3s4-19-11-14Z" fill="#ff9cae" stroke="#20354e" stroke-width="1.3"/><path d="M15 12q0-8 8-8q0 6-8 7" fill="#45836c" stroke="#20354e" stroke-width="1.3"/></g><text x="198" y="68" font-size="18" font-weight="650" text-anchor="middle">maçã</text><g transform="translate(319 14)"><path d="M3 10Q12 31 28 10q1 16-11 18Q3 28 3 10Z" fill="#ffd672" stroke="#20354e" stroke-width="1.3"/></g><text x="334" y="68" font-size="18" font-weight="650" text-anchor="middle">banana</text>
+</g>
+</svg>
