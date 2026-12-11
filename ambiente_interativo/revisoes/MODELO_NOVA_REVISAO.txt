@@ -13,6 +13,11 @@ use a implementação atual para confirmar capacidades disponíveis e reporte o 
 Os caminhos js/, revisoes/ e leituras/ abaixo partem de ambiente_interativo/; <perfil> e
 <slug> são marcadores a substituir, não diretórios literais.
 
+Para elaborar o pedido, veja "Pedidos sucintos para novas revisões" em
+INSTRUCOES_PROJETO.md. Para autoria e conferência pedagógica, consulte
+documentacao/ambiente-interativo/pedagogia/QUALIDADE_DAS_QUESTOES.md.
+Confirme a revisão equivalente e as capacidades na base em uso.
+
 2. REGRAS GERAIS PARA TODA NOVA REVISAO
 
 - Reutilize o controlador existente antes de criar comportamento novo. Mantenha

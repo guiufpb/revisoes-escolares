@@ -55,7 +55,16 @@ associações entre:
 
 O ambiente deve ensinar antes e durante a avaliação.
 
-Não transforme uma unidade de Inglês em uma sequência longa de perguntas descontextualizadas.
+Organize a unidade em trechos curtos de estudo e prática que façam sentido para a criança.
+Para cada diálogo ou cena, ofereça no próprio percurso quem fala, o que acontece e os dados
+necessários à tarefa. Retome a mesma habilidade em uma situação nova depois da prática guiada.
+
+Planeje separadamente a instrução para agir, a compreensão do sentido e o treino acústico.
+Dê instruções operacionais em linguagem acessível. Para compreensão, use contexto, imagem
+ou uma explicação breve conforme a dificuldade. Para escuta, preserve a necessidade de
+ouvir o estímulo. A ajuda pode explicar o que fazer ou mostrar outro exemplo, mantendo o
+alvo auditivo fora da pista escrita, visual ou acessível. Após erro, indique o que rever
+e permita nova tentativa pelo percurso já suportado na revisão equivalente.
 
 ## 2. Análise de livros, workbooks, cadernos, PDFs e prints
 

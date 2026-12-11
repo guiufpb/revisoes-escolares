@@ -85,6 +85,22 @@ ao conteúdo. Não duplique um motor inteiro para trocar matéria ou perguntas.
 - Consulte o protocolo de worktrees na escolha da cópia, na entrega isolada e na integração à
   pasta habitual; localização, testes, validação humana e publicação são estados distintos.
 
+## Pedidos sucintos para novas revisões
+
+Use o [modelo de nova revisão](../../ambiente_interativo/revisoes/MODELO_NOVA_REVISAO.txt)
+como roteiro de execução. No pedido, descreva o que varia nesta entrega: perfil, série,
+matéria, tema e cobertura, síntese ou referências disponíveis, produto esperado e restrições
+específicas. Para uma revisão existente, identifique também a versão ou chave anterior e a
+compatibilidade esperada. Indique o critério de aceite que depende de avaliação humana.
+
+Use [Qualidade das questões](pedagogia/QUALIDADE_DAS_QUESTOES.md) para autoria, cobertura e
+revisão pedagógica. Encaminhe as regras comuns aos documentos do projeto, seguindo a precedência de
+[AGENTS.md](../../AGENTS.md) e o roteamento por domínio acima. Para Matemática, indique
+quais conceitos, representações e decisões a criança deve praticar. Para Inglês,
+indique as habilidades, os contextos que precisam estar no percurso e a função da escuta,
+da escrita ou da fala. Identifique uma revisão equivalente quando ela for relevante.
+Confirme as capacidades na base escolhida antes de propor exemplos executáveis.
+
 ## Critérios de aceite
 
 - Pedido funciona no fluxo real e comportamento fora do escopo foi preservado.

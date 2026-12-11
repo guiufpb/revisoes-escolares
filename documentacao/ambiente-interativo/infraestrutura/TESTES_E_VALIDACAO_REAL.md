@@ -358,6 +358,26 @@ validação humana pendente. Finalize com `git diff --check`, conferência da si
 de privacidade; confira e preserve os stashes existentes, sem criar, aplicar, descartar ou alterar
 stashes automaticamente. Usar stash não é requisito.
 
+### Alcance das evidências de uma entrega
+
+Use os estados abaixo conforme as evidências disponíveis. Anote a origem, a versão ou o
+snapshot, a verificação feita e seu alcance. Para reutilizar um resultado, confira a
+correspondência das entradas e dos artefatos relevantes com o recorte original.
+
+- **Implementado:** conteúdo ou capacidade presente na versão identificada.
+- **Testes direcionados:** casos e fluxos efetivamente executados, com resultado e limites.
+- **Homologação de snapshot:** verificações previstas para aquele conjunto de fontes e
+  artefatos, com versão e escopo identificáveis.
+- **Validação humana:** observação confirmada pelo responsável. Registre separadamente
+  compreensão, dificuldade, autonomia, audição, fala e conclusão quando pertinentes.
+- **Integração à main:** commit ou alteração integrada com referência verificável.
+- **Confirmação operacional:** abertura e fluxo efetivamente observados na cópia, no
+  acesso e no ambiente de uso indicados.
+
+Os estados podem coexistir com pendências diferentes. Registre buscas inconclusivas
+como evidência ainda não localizada no recorte consultado. Mantenha dados identificáveis
+e artefatos privados nos registros locais adequados.
+
 ## Processamento e observação do servidor de desenvolvimento
 
 O CSS atual é comum e não depende de plugins PostCSS externos. Declare essa configuração em
