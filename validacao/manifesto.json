@@ -3988,6 +3988,104 @@
         "historicalCollection": "not-configured",
         "futureCandidate": false
       }
+    },
+    {
+      "id": "mariana-matematica-multiplicacao-desafios-dezembro-2026",
+      "profile": "mariana",
+      "subject": "matematica",
+      "declaredEngine": "gramatica-questionarios",
+      "engine": "questionarios",
+      "primaryKey": "revisoesEscolares.mariana.matematica.multiplicacaoDesafiosDezembro2026.v1",
+      "configFiles": [
+        "ambiente_interativo/revisoes/mariana/matematica-multiplicacao-desafios-dezembro-2026.js"
+      ],
+      "contentSources": [
+        "ambiente_interativo/revisoes/mariana/matematica-multiplicacao-desafios-dezembro-2026.js"
+      ],
+      "capabilities": [
+        "desktop-amplo",
+        "estado-estrito",
+        "misto",
+        "opcoes-reversiveis",
+        "ordenacao",
+        "selecao",
+        "sessoes-auxiliares",
+        "tentativas"
+      ],
+      "sessions": [
+        {
+          "id": "mariana",
+          "key": "revisoesEscolares.mariana.matematica.multiplicacaoDesafiosDezembro2026.v1",
+          "principal": true
+        },
+        {
+          "id": "responsavel",
+          "key": "revisoesEscolares.mariana.matematica.multiplicacaoDesafiosDezembro2026.responsavel.v1",
+          "principal": false
+        }
+      ],
+      "contentDependencies": [],
+      "historicalKeys": [],
+      "assets": [
+        "assets/matematica-multiplicacao-desafios-dezembro-2026/ensino-multiplicacao.svg",
+        "assets/matematica-multiplicacao-desafios-dezembro-2026/q01.svg",
+        "assets/matematica-multiplicacao-desafios-dezembro-2026/q03.svg",
+        "assets/matematica-multiplicacao-desafios-dezembro-2026/q04.svg",
+        "assets/matematica-multiplicacao-desafios-dezembro-2026/q05.svg",
+        "assets/matematica-multiplicacao-desafios-dezembro-2026/q06.svg",
+        "assets/matematica-multiplicacao-desafios-dezembro-2026/q07a.svg",
+        "assets/matematica-multiplicacao-desafios-dezembro-2026/q07b.svg",
+        "assets/matematica-multiplicacao-desafios-dezembro-2026/q08-dobro.svg",
+        "assets/matematica-multiplicacao-desafios-dezembro-2026/q08c.svg",
+        "assets/matematica-multiplicacao-desafios-dezembro-2026/q09a.svg",
+        "assets/matematica-multiplicacao-desafios-dezembro-2026/q10.svg",
+        "assets/matematica-multiplicacao-desafios-dezembro-2026/q11a.svg",
+        "assets/matematica-multiplicacao-desafios-dezembro-2026/q12a.svg",
+        "assets/matematica-multiplicacao-desafios-dezembro-2026/q13.svg",
+        "assets/matematica-multiplicacao-desafios-dezembro-2026/q15.svg",
+        "assets/matematica-multiplicacao-desafios-dezembro-2026/q16-compra.svg",
+        "assets/matematica-multiplicacao-desafios-dezembro-2026/q16-exemplo.svg",
+        "assets/matematica-multiplicacao-desafios-dezembro-2026/q17.svg",
+        "assets/matematica-multiplicacao-desafios-dezembro-2026/q18.svg",
+        "assets/matematica-multiplicacao-desafios-dezembro-2026/q19-ensino.svg",
+        "assets/matematica-multiplicacao-desafios-dezembro-2026/q19a.svg",
+        "assets/matematica-multiplicacao-desafios-dezembro-2026/q20.svg",
+        "assets/matematica-multiplicacao-desafios-dezembro-2026/q21.svg",
+        "assets/matematica-multiplicacao-desafios-dezembro-2026/q22-bandejas.svg",
+        "assets/matematica-multiplicacao-desafios-dezembro-2026/q22-ovos.svg",
+        "assets/matematica-multiplicacao-desafios-dezembro-2026/q23.svg",
+        "assets/matematica-multiplicacao-desafios-dezembro-2026/q24-ensino.svg",
+        "assets/matematica-multiplicacao-desafios-dezembro-2026/q24a.svg",
+        "assets/matematica-multiplicacao-desafios-dezembro-2026/q24b.svg",
+        "assets/matematica-multiplicacao-desafios-dezembro-2026/q25a.svg",
+        "assets/matematica-multiplicacao-desafios-dezembro-2026/q25b.svg",
+        "assets/matematica-multiplicacao-desafios-dezembro-2026/q26-ensino.svg",
+        "assets/matematica-multiplicacao-desafios-dezembro-2026/q26a.svg",
+        "assets/matematica-multiplicacao-desafios-dezembro-2026/q26b.svg",
+        "assets/matematica-multiplicacao-desafios-dezembro-2026/q27a.svg",
+        "assets/matematica-multiplicacao-desafios-dezembro-2026/q27b.svg",
+        "assets/matematica-multiplicacao-desafios-dezembro-2026/q28-atualizado.svg",
+        "assets/matematica-multiplicacao-desafios-dezembro-2026/q28-inicial.svg",
+        "assets/matematica-multiplicacao-desafios-dezembro-2026/q29.svg",
+        "assets/matematica-multiplicacao-desafios-dezembro-2026/q30a.svg"
+      ],
+      "tests": [
+        "tests/ambiente-interativo.spec.js",
+        "tests/matematica-mariana-multiplicacao-desafios-dezembro-2026.spec.js"
+      ],
+      "evidence": [
+        {
+          "path": "ambiente_interativo/js/registro-revisoes.js",
+          "anchor": "mariana-matematica-multiplicacao-desafios-dezembro-2026"
+        }
+      ],
+      "evidenceAvailable": [],
+      "gaps": ["validacao-humana-versionada"],
+      "maturity": {
+        "assessment": "not-evaluated",
+        "historicalCollection": "not-configured",
+        "futureCandidate": false
+      }
     }
   ],
   "engines": [
@@ -4025,7 +4123,8 @@
         "alice-historia-caixa-lembrancas-outubro-2026",
         "alice-gramatica-pontuacao-interpretacao-outubro-2026",
         "alice-gramatica-noticias-substantivos-dezembro-2026",
-        "mariana-gramatica-portugues-revisao-dezembro-2026"
+        "mariana-gramatica-portugues-revisao-dezembro-2026",
+        "mariana-matematica-multiplicacao-desafios-dezembro-2026"
       ],
       "dependencies": [
         {
@@ -4491,7 +4590,8 @@
         "alice-gramatica-pontuacao-lh-xch-outubro-2026",
         "alice-gramatica-pontuacao-interpretacao-outubro-2026",
         "alice-gramatica-noticias-substantivos-dezembro-2026",
-        "mariana-gramatica-portugues-revisao-dezembro-2026"
+        "mariana-gramatica-portugues-revisao-dezembro-2026",
+        "mariana-matematica-multiplicacao-desafios-dezembro-2026"
       ],
       "dependencies": [],
       "contracts": [],
@@ -4612,7 +4712,8 @@
         "alice-historia-caixa-lembrancas-outubro-2026",
         "alice-gramatica-pontuacao-interpretacao-outubro-2026",
         "alice-gramatica-noticias-substantivos-dezembro-2026",
-        "mariana-gramatica-portugues-revisao-dezembro-2026"
+        "mariana-gramatica-portugues-revisao-dezembro-2026",
+        "mariana-matematica-multiplicacao-desafios-dezembro-2026"
       ],
       "dependencies": [],
       "contracts": [],
@@ -4691,7 +4792,8 @@
         "mariana-gramatica-pontuacao-ortografia-vocabulario-setembro-2026",
         "alice-gramatica-pontuacao-lh-xch-outubro-2026",
         "alice-gramatica-noticias-substantivos-dezembro-2026",
-        "mariana-gramatica-portugues-revisao-dezembro-2026"
+        "mariana-gramatica-portugues-revisao-dezembro-2026",
+        "mariana-matematica-multiplicacao-desafios-dezembro-2026"
       ],
       "dependencies": [],
       "contracts": [],
@@ -4733,7 +4835,8 @@
         "mariana-gramatica-portugues-prova-outubro-2026",
         "alice-gramatica-pontuacao-lh-xch-outubro-2026",
         "alice-gramatica-noticias-substantivos-dezembro-2026",
-        "mariana-gramatica-portugues-revisao-dezembro-2026"
+        "mariana-gramatica-portugues-revisao-dezembro-2026",
+        "mariana-matematica-multiplicacao-desafios-dezembro-2026"
       ],
       "dependencies": [],
       "contracts": [],
@@ -4764,7 +4867,8 @@
         "mariana-gramatica-portugues-prova-outubro-2026",
         "alice-gramatica-pontuacao-lh-xch-outubro-2026",
         "alice-gramatica-noticias-substantivos-dezembro-2026",
-        "mariana-gramatica-portugues-revisao-dezembro-2026"
+        "mariana-gramatica-portugues-revisao-dezembro-2026",
+        "mariana-matematica-multiplicacao-desafios-dezembro-2026"
       ],
       "dependencies": [],
       "contracts": [],
@@ -4840,7 +4944,8 @@
         "mariana-ciencias-plantas-sol-setembro-2026",
         "mariana-gramatica-pontuacao-ortografia-vocabulario-setembro-2026",
         "alice-gramatica-pontuacao-lh-xch-outubro-2026",
-        "mariana-gramatica-portugues-revisao-dezembro-2026"
+        "mariana-gramatica-portugues-revisao-dezembro-2026",
+        "mariana-matematica-multiplicacao-desafios-dezembro-2026"
       ],
       "dependencies": [],
       "contracts": [],
@@ -4869,7 +4974,8 @@
         "alice-gramatica-pontuacao-lh-xch-outubro-2026",
         "alice-gramatica-pontuacao-interpretacao-outubro-2026",
         "alice-gramatica-noticias-substantivos-dezembro-2026",
-        "mariana-gramatica-portugues-revisao-dezembro-2026"
+        "mariana-gramatica-portugues-revisao-dezembro-2026",
+        "mariana-matematica-multiplicacao-desafios-dezembro-2026"
       ],
       "dependencies": [],
       "contracts": [],
@@ -4899,7 +5005,8 @@
         "alice-historia-objetos-memorias-outubro-2026",
         "mariana-historia-transportes-memorias-outubro-2026",
         "mariana-gramatica-portugues-prova-outubro-2026",
-        "alice-gramatica-pontuacao-lh-xch-outubro-2026"
+        "alice-gramatica-pontuacao-lh-xch-outubro-2026",
+        "mariana-matematica-multiplicacao-desafios-dezembro-2026"
       ],
       "dependencies": [],
       "contracts": [],
@@ -5372,7 +5479,8 @@
         "mariana-leitura-uma-formiga-especial",
         "mariana-gramatica-singular-plural-cotidiano-outubro-2026",
         "alice-historia-caixa-lembrancas-outubro-2026",
-        "alice-gramatica-pontuacao-interpretacao-outubro-2026"
+        "alice-gramatica-pontuacao-interpretacao-outubro-2026",
+        "mariana-matematica-multiplicacao-desafios-dezembro-2026"
       ],
       "engines": [
         "cena-matematica",
@@ -9295,6 +9403,35 @@
       ],
       "gaps": ["associacoes-por-arquivo"],
       "expectedCases": 8
+    },
+    {
+      "file": "tests/matematica-mariana-multiplicacao-desafios-dezembro-2026.spec.js",
+      "revisions": ["mariana-matematica-multiplicacao-desafios-dezembro-2026"],
+      "engines": ["questionarios"],
+      "capabilities": [
+        "desktop-amplo",
+        "estado-estrito",
+        "misto",
+        "opcoes-reversiveis",
+        "ordenacao",
+        "selecao",
+        "sessoes-auxiliares",
+        "tentativas"
+      ],
+      "contracts": [],
+      "platforms": ["windows", "linux"],
+      "fixtures": ["tests/confirmar-servidor-local.cjs"],
+      "defaults": {
+        "coverage": ["behavioral-contract"],
+        "oracle": "mixed",
+        "journeyScope": "contract",
+        "limitations": [
+          "Validação infantil não coberta por automação. A associação de capacidades é por arquivo."
+        ]
+      },
+      "cases": [],
+      "gaps": ["validacao-humana-versionada"],
+      "expectedCases": 16
     }
   ],
   "keyExceptions": [],
@@ -9341,7 +9478,7 @@
     }
   ],
   "discovery": {
-    "fileCount": 52,
-    "caseCount": 867
+    "fileCount": 53,
+    "caseCount": 883
   }
 }

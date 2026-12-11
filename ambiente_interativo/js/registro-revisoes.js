@@ -365,6 +365,18 @@
       possuiManipulaveis: true,
     },
     {
+      id: 'mariana-matematica-multiplicacao-desafios-dezembro-2026',
+      aluno: 'mariana',
+      titulo: 'Multiplicação e desafios matemáticos',
+      cartaoId: 'abrir-matematica-multiplicacao-desafios-dezembro-2026',
+      painelId: 'tela-gramatica-mariana',
+      chaveArmazenamento:
+        'revisoesEscolares.mariana.matematica.multiplicacaoDesafiosDezembro2026.v1',
+      totalEtapas: 30,
+      possuiAudio: false,
+      controladorCompartilhado: 'gramatica-questionarios',
+    },
+    {
       id: 'mariana-matematica-medir-calcular-descobrir-outubro-2026',
       aluno: 'mariana',
       titulo: 'Medir, calcular e descobrir',

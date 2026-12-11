@@ -449,6 +449,8 @@
     document.getElementById('abrir-centenas-em-acao').hidden = aluno !== 'mariana';
     document.getElementById('abrir-formas-mosaicos-medidas').hidden = aluno !== 'mariana';
     document.getElementById('abrir-formas-medidas-setembro').hidden = aluno !== 'mariana';
+    document.getElementById('abrir-matematica-multiplicacao-desafios-dezembro-2026').hidden =
+      aluno !== 'mariana';
     document.getElementById('abrir-medir-calcular-descobrir').hidden = aluno !== 'mariana';
     document.getElementById('abrir-capacidade-operacoes-numeros').hidden = aluno !== 'alice';
     document.getElementById('abrir-matematica-dezenas-numeros-dinheiro-outubro-2026').hidden =
@@ -718,6 +720,15 @@
         if (alunoAtual !== 'alice') return;
         window.QuestionariosRevisoes.abrir(
           'alice-matematica-dezenas-numeros-dinheiro-outubro-2026'
+        );
+        atualizarResumo();
+      });
+    document
+      .getElementById('abrir-matematica-multiplicacao-desafios-dezembro-2026')
+      .addEventListener('click', function () {
+        if (alunoAtual !== 'mariana') return;
+        window.QuestionariosRevisoes.abrir(
+          'mariana-matematica-multiplicacao-desafios-dezembro-2026'
         );
         atualizarResumo();
       });

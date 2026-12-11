@@ -4,6 +4,24 @@ Consulte a política de [alcance das evidências de uma entrega](infraestrutura/
 ao atualizar uma entrada. Identifique a versão, a situação na main e o alcance do teste,
 do relato humano e da confirmação operacional, quando houver evidência de cada um.
 
+## Mariana — Multiplicação e desafios matemáticos (prova de 11/12/2026)
+
+- Cartão exclusivo em Mariana → Matemática. Seis blocos, 30 questões, 82 subitens e 30 pontos.
+- ID: `mariana-matematica-multiplicacao-desafios-dezembro-2026`. Conteúdo em
+  `ambiente_interativo/revisoes/mariana/matematica-multiplicacao-desafios-dezembro-2026.js`.
+- Multiplicação, tabuadas 2–5, dobro e triplo, metade, dúzia, dinheiro e reagrupamento D-U.
+  Reutiliza QuestionariosRevisoes com Desktop Amplo, Modo Responsável, estado estrito e tentativas.
+  São 41 SVGs locais originais com leitura equivalente. O registro, o cartão, a importação e a
+  navegação receberam inserções aditivas. Consulte [Matemática e ordenação](infraestrutura/MATEMATICA_E_ORDENACAO.md).
+- No desenvolvimento histórico de 10/12/2026, a global aprovou 1.811 Node e 881 Playwright.
+- Playwright direcionado em `tests/matematica-mariana-multiplicacao-desafios-dezembro-2026.spec.js`,
+  com gabarito independente e percurso integral.
+- No desenvolvimento histórico, validação humana concluída em 10/12/2026, conforme relato do responsável. Mariana realizou integralmente as 30 questões em uso real. O responsável confirmou a conclusão e aprovou o nível de dificuldade pedagógica. Nenhum problema funcional foi relatado.
+- Candidato local integrado sobre a base oficial documental ff82f7f. Build, formatação,
+  lint e manifesto passaram. O spec final aprovou 16 casos e a global local aprovou
+  1.811 Node e 883 Playwright. A confirmação operacional neste candidato permanece pendente.
+- Referência pedagógica candidata para futuras revisões de Matemática, especialmente pela progressão de dificuldade, interpretação, raciocínio matemático e qualidade das ilustrações.
+
 ## PR #78 — preparação pontual do teste de Q17 (09/12/2026)
 
 - O teste de questão mista/zero usa `prepararQuestaoSintetica(page, 16)` já existente para

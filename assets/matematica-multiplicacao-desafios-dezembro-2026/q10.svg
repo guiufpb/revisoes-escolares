@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="161" viewBox="0 0 420 161" role="img" aria-labelledby="titulo descricao">
+<title id="titulo">Dois blocos antes da seta</title>
+<desc id="descricao">Dois blocos antes da seta. Depois dela, três grupos de dois blocos.</desc>
+<defs><marker id="arrow" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#20354e"/></marker></defs>
+<rect x="1" y="1" width="418" height="159" rx="14" fill="#f7fbff" stroke="#b8cde1" stroke-width="1.4"/>
+<g font-family="system-ui, sans-serif" fill="#20354e">
+<text x="87" y="28" font-size="18" font-weight="650" text-anchor="middle">Uma vez</text><text x="307" y="28" font-size="18" font-weight="650" text-anchor="middle">Três vezes</text><g transform="translate(58 67)"><rect x="0" y="0" width="24" height="24" rx="4" fill="#b9ecdf" stroke="#20354e" stroke-width="1.4"/></g><g transform="translate(90 67)"><rect x="0" y="0" width="24" height="24" rx="4" fill="#b9ecdf" stroke="#20354e" stroke-width="1.4"/></g><path d="M159 79L233 79" stroke="#20354e" stroke-width="2" marker-end="url(#arrow)"/><g transform="translate(279 44)"><rect x="0" y="0" width="24" height="24" rx="4" fill="#b9ecdf" stroke="#20354e" stroke-width="1.4"/></g><g transform="translate(311 44)"><rect x="0" y="0" width="24" height="24" rx="4" fill="#b9ecdf" stroke="#20354e" stroke-width="1.4"/></g><g transform="translate(279 78)"><rect x="0" y="0" width="24" height="24" rx="4" fill="#b9ecdf" stroke="#20354e" stroke-width="1.4"/></g><g transform="translate(311 78)"><rect x="0" y="0" width="24" height="24" rx="4" fill="#b9ecdf" stroke="#20354e" stroke-width="1.4"/></g><g transform="translate(279 112)"><rect x="0" y="0" width="24" height="24" rx="4" fill="#b9ecdf" stroke="#20354e" stroke-width="1.4"/></g><g transform="translate(311 112)"><rect x="0" y="0" width="24" height="24" rx="4" fill="#b9ecdf" stroke="#20354e" stroke-width="1.4"/></g>
+</g>
+</svg>

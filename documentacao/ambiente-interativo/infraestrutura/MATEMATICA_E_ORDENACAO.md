@@ -1,5 +1,27 @@
 # Matemática e ordenação
 
+## Multiplicação e desafios matemáticos — Mariana, dezembro de 2026
+
+QuestionariosRevisoes reúne 30 questões com 82 subitens em seis blocos. A sessão de Mariana usa
+`revisoesEscolares.mariana.matematica.multiplicacaoDesafiosDezembro2026.v1`. A sessão auxiliar
+usa `revisoesEscolares.mariana.matematica.multiplicacaoDesafiosDezembro2026.responsavel.v1`.
+Cada questão vale um ponto após conferência integral. Desktop Amplo, Modo Responsável,
+normalização estrita de estado e contagem de tentativas são opt-in.
+
+Q04 e Q21 misturam escolha numérica com seleção de conjunto e ordenação reversível,
+respectivamente. Q08, Q11, Q16, Q19, Q28 e Q29 usam escolhas numéricas fechadas junto a
+alternativas. Q10 mantém os valores do banco como texto junto a a/b e recebe os valores digitados.
+Os campos livres usam variantes finitas de até oito zeros iniciais, além dos espaços externos
+aceitos pelo motor. Unidades são rótulos de leitura. Q05 e Q20 usam tabelas SVG com descrição
+acessível e dados essenciais em texto HTML. Q19 usa partilha visual. Q24–Q27 usam operandos
+verticais declarativos e campos de resultado. Q24/Q26 mostram material dourado sem manipulação.
+O bloco de tabuada ensina padrões e estratégias. A estação bloqueável pertence a outro motor e
+a tabela completa de resultados fica fora das atividades avaliativas.
+
+O fechamento da confeitaria apresenta quatro partes visíveis. Os quatro alvos são fixos,
+as respostas anteriores ficam consultáveis e o preço final independe do estoque. Apoios e
+figuras não pontuam. A conclusão exige as 30 questões conferidas corretamente.
+
 ## Cena manipulativa
 
 Reutilize os controladores compartilhados e declare quantidades, objetos, unidades e estados na
