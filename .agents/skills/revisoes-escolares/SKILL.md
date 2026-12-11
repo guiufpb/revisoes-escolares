@@ -87,6 +87,10 @@ Resolva explicitamente:
 
 Se a analise pedagogica ainda nao passou pelo gate, nao reduza o material a uma implementacao apressada. Conclua a analise conforme `references/pedagogia-e-cobertura.md` antes do Markdown para implementacao.
 
+Para montar um pedido curto, use
+[Pedidos sucintos para novas revisões](../../../documentacao/ambiente-interativo/INSTRUCOES_PROJETO.md#pedidos-sucintos-para-novas-revisões)
+e consulte a referência temática indicada para a atividade.
+
 ## 5. Modo economico e risco
 
 Concentre o modo economico na implementacao tecnica:

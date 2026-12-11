@@ -1,5 +1,9 @@
 # Inventário de implementações do projeto
 
+Consulte a política de [alcance das evidências de uma entrega](infraestrutura/TESTES_E_VALIDACAO_REAL.md#alcance-das-evidências-de-uma-entrega)
+ao atualizar uma entrada. Identifique a versão, a situação na main e o alcance do teste,
+do relato humano e da confirmação operacional, quando houver evidência de cada um.
+
 ## PR #78 — preparação pontual do teste de Q17 (09/12/2026)
 
 - O teste de questão mista/zero usa `prepararQuestaoSintetica(page, 16)` já existente para
