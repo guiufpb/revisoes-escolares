@@ -290,6 +290,122 @@ test('Chromium: orçamento real, teclado, foco, ocultar e exibir novamente', asy
     await page.context().close();
   }
 });
+for (const tecla of ['Enter', 'Space']) {
+  test(
+    'Chromium: apresentação retida preserva foco e bloqueia repetições com ' + tecla,
+    async () => {
+      const bytes = grande.pacotePNG(2048, 2048);
+      const contexto = await browser.newContext({
+        viewport: { width: 390, height: 844 },
+        hasTouch: true,
+      });
+      try {
+        const page = await contexto.newPage();
+        const requests = [];
+        page.on('request', (request) => requests.push(request.url()));
+        await page.goto(origem);
+        const zip = require('./helpers/lab-visual-zip-fixture.cjs'),
+          m = f.base(),
+          png = grande.png(2048, 2048);
+        f.recurso(m, 'grande', png, 'image/png', 2048, 2048);
+        m.questoes[0].visuais = [0, 1, 2].map((i) => f.use('v' + i, 'grande', true));
+        await page.evaluate(
+          async ({ bytes, pacote }) => {
+            const s = window.LabVisualIlustrada.criarPreparacaoIlustradaVisual();
+            await s.preparar(new Uint8Array(bytes));
+            await s.preparar(new Uint8Array(pacote));
+            let liberar;
+            const gate = new Promise((r) => {
+              liberar = r;
+            });
+            const prova = (window.provaFoco = { pedidos: 0, liberacoes: 0, reter: false, liberar });
+            window.s = s;
+            window.r = window.LabVisualRenderizador.criarRenderizadorVisual(
+              document.querySelector('#previa'),
+              {
+                consultarEstado: s.consultarEstado,
+                consultarProjecao: s.consultarProjecao,
+                criarApresentacao: async (uso) => {
+                  if (prova.reter) {
+                    prova.pedidos++;
+                    await gate;
+                  }
+                  const handle = await s.criarApresentacao(uso);
+                  if (handle.status !== 'imagem-disponivel') return handle;
+                  return {
+                    ...handle,
+                    liberar: () => {
+                      prova.liberacoes++;
+                      return handle.liberar();
+                    },
+                  };
+                },
+              }
+            );
+            await window.r.renderizarQuestao(0);
+            prova.reter = true;
+          },
+          { bytes: [...bytes], pacote: [...zip.construir(zip.entradas(m, [png]))] }
+        );
+        const figura = (n) => page.locator('figure').nth(n - 1);
+        const controle = (n) => figura(n).locator('button');
+        const estado = () =>
+          page.evaluate(() => ({
+            pedidos: window.provaFoco.pedidos,
+            liberacoes: window.provaFoco.liberacoes,
+            pixels: window.s.consultarEstado().observacao.pixelsEmUso,
+          }));
+        const exibir = controle(3);
+        await controle(1).press('Enter');
+        assert.equal((await estado()).liberacoes, 1);
+        await exibir.focus();
+        const original = await exibir.elementHandle();
+        await page.keyboard.press(tecla);
+        assert.equal(await exibir.evaluate((n) => n === document.activeElement), true);
+        assert.equal(await exibir.getAttribute('aria-disabled'), 'true');
+        assert.equal(await controle(1).getAttribute('aria-disabled'), 'true');
+        assert.equal(await controle(2).getAttribute('aria-disabled'), 'false');
+        assert.equal(await exibir.getAttribute('aria-expanded'), 'false');
+        assert.equal(await figura(3).locator('img').count(), 0);
+
+        await page.keyboard.press('Enter');
+        await page.keyboard.press('Space');
+        await exibir.click({ force: true });
+        await exibir.tap({ force: true });
+        assert.deepEqual(await estado(), { pedidos: 1, liberacoes: 1, pixels: 4194304 });
+
+        if (tecla === 'Space') {
+          await controle(2).focus();
+          await page.keyboard.press('Space');
+          assert.equal(await figura(2).locator('img').count(), 0);
+          assert.equal(await controle(2).getAttribute('aria-disabled'), 'true');
+          assert.equal(await controle(2).evaluate((n) => n === document.activeElement), true);
+          assert.deepEqual(await estado(), { pedidos: 1, liberacoes: 2, pixels: 0 });
+        }
+        await page.evaluate(() => window.provaFoco.liberar());
+        await figura(3).locator('img').waitFor();
+        assert.equal(await exibir.evaluate((n, antes) => n === antes, original), true);
+        assert.equal(await exibir.getAttribute('aria-disabled'), 'false');
+        assert.equal(await exibir.getAttribute('aria-expanded'), 'true');
+        assert.equal(
+          await controle(tecla === 'Space' ? 2 : 3).evaluate((n) => n === document.activeElement),
+          true
+        );
+        assert.deepEqual(await estado(), {
+          pedidos: 1,
+          liberacoes: tecla === 'Space' ? 2 : 1,
+          pixels: tecla === 'Space' ? 4194304 : 8388608,
+        });
+        await page.evaluate(() => window.r.descartar());
+        assert.deepEqual(await estado(), { pedidos: 1, liberacoes: 3, pixels: 0 });
+        assert.equal(new Set(requests).size, requests.length);
+        assert.ok(requests.every((url) => url.startsWith(origem + '/') || url.startsWith('blob:')));
+      } finally {
+        await contexto.close();
+      }
+    }
+  );
+}
 test('Chromium: recusa da fila pode ser tentada novamente sem loop', async () => {
   const page = await abrir(f.vetor(1));
   try {
@@ -319,6 +435,57 @@ test('Chromium: recusa da fila pode ser tentada novamente sem loop', async () =>
     await page.context().close();
   }
 });
+for (const [motivo, codigo] of [
+  ['fila ocupada', 'ILUSTRADA_FILA_OCUPADA'],
+  ['orçamento ocupado', 'ILUSTRADA_ORCAMENTO_OCUPADO'],
+]) {
+  test('Chromium: recusa recuperável preserva foco com ' + motivo, async () => {
+    const page = await abrir(f.vetor(1));
+    try {
+      await page.evaluate(async (codigo) => {
+        window.r.descartar();
+        const s = window.s;
+        let liberar;
+        const gate = new Promise((r) => {
+          liberar = r;
+        });
+        const prova = (window.provaRecusa = { pedidos: 0, liberar });
+        window.r = window.LabVisualRenderizador.criarRenderizadorVisual(
+          document.querySelector('#previa'),
+          {
+            consultarEstado: s.consultarEstado,
+            consultarProjecao: s.consultarProjecao,
+            criarApresentacao: async (uso) => {
+              prova.pedidos++;
+              if (prova.pedidos <= 2) {
+                if (prova.pedidos === 2) await gate;
+                return { status: 'recusado', erros: [{ codigo }] };
+              }
+              return s.criarApresentacao(uso);
+            },
+          }
+        );
+        await window.r.renderizarQuestao(0);
+      }, codigo);
+      const botao = page.locator('figure').first().locator('button');
+      await botao.focus();
+      await page.keyboard.press('Enter');
+      assert.equal(await botao.getAttribute('aria-disabled'), 'true');
+      assert.equal(await botao.evaluate((n) => n === document.activeElement), true);
+      await page.evaluate(() => window.provaRecusa.liberar());
+      await page.waitForFunction(() => window.r.consultarEstado().estado === 'imagens-adiadas');
+      assert.equal(await botao.getAttribute('aria-disabled'), 'false');
+      assert.equal(await botao.evaluate((n) => n === document.activeElement), true);
+      assert.equal(await page.evaluate(() => window.provaRecusa.pedidos), 2);
+      await page.keyboard.press('Space');
+      await page.waitForFunction(() => window.r.consultarEstado().estado === 'completo');
+      assert.equal(await botao.evaluate((n) => n === document.activeElement), true);
+      assert.equal(await page.evaluate(() => window.provaRecusa.pedidos), 3);
+    } finally {
+      await page.context().close();
+    }
+  });
+}
 test('Chromium: falha nativa de apresentação após primeira imagem causa rollback', async () => {
   const page = await abrir(f.vetor(3));
   try {

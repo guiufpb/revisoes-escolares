@@ -135,7 +135,8 @@
       if (c.status.textContent !== mensagem) c.status.textContent = mensagem;
       for (const f of c.figuras) {
         f.botao.textContent = (f.handle ? 'Ocultar figura ' : 'Exibir figura ') + f.numero;
-        f.botao.disabled = !f.handle && !!pendente;
+        // Desabilitar o botão nativo durante a espera pode retirar o foco.
+        f.botao.setAttribute('aria-disabled', String(!f.handle && !!pendente));
         f.botao.setAttribute('aria-expanded', f.handle ? 'true' : 'false');
         f.aviso.hidden = !!f.handle;
         f.descricao && (f.descricao.hidden = !!f.handle);
@@ -232,7 +233,7 @@
         if (f.handle) {
           soltar(f);
           atualizar(c);
-        } else void apresentar(c, f);
+        } else if (!pendente) void apresentar(c, f);
       };
       botao.addEventListener('click', f.clique);
       c.figuras.push(f);
