@@ -635,6 +635,19 @@ for (const modulo of ['LabListagem', 'LabRepositorio', 'LabJournal', 'LabIdentid
 
 test('teclado, foco visível, estados acessíveis e retorno pelo botão', async ({ page }) => {
   await iniciar(page);
+  await page.locator('#tela-laboratorio').evaluate((tela) => {
+    // Se a entrada animar a transparência, confira o contraste também durante a transição.
+    const entrada = new window.MutationObserver(() => {
+      if (tela.hidden) return;
+      entrada.disconnect();
+      for (const animacao of tela.getAnimations()) {
+        if (animacao.animationName !== 'entrar') continue;
+        animacao.pause();
+        animacao.currentTime = animacao.effect.getComputedTiming().activeDuration / 2;
+      }
+    });
+    entrada.observe(tela, { attributes: true, attributeFilter: ['hidden'] });
+  });
   await page.locator('[data-aluno="alice"]').focus();
   await page.keyboard.press('Enter');
   await page.locator('#abrir-laboratorio').focus();

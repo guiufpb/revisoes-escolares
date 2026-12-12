@@ -6,6 +6,8 @@
   max-width: 64rem;
   margin-inline: auto;
   overflow-wrap: anywhere;
+  /* Os controles já aceitam foco na abertura e precisam de contraste desde o primeiro quadro. */
+  animation: none;
 }
 
 #lab-conteudo {

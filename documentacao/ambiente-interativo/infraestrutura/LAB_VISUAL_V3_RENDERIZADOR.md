@@ -309,3 +309,24 @@ ou timeouts. A verificação de estabilidade do reporter não detectou mudanças
 insumos acompanhados. A execução local não produziu comparação observacional de CI.
 As homologações anteriores conservam seus próprios escopos. Este registro documental
 foi acrescentado após a suíte.
+
+### Homologação global das correções acumuladas — GOV.CONS.02-C.4.2
+
+Em 12/12/2026, o candidato local sobre `0b3f1f3e7719842948ef76bfde1d40059954b500`
+passou na global Windows com saída 0, 1.815/1.815 Node e 883/883 Playwright. Passaram o
+caso original de foco e os quatro novos casos Chromium, o isolamento de callbacks
+entre sessões de Gramática e a verificação Axe do contraste do botão de retorno
+da listagem do LAB. A listagem mantém o foco visível e omite a animação de entrada
+por opacidade para preservar o contraste desde a abertura.
+
+O manifesto registra 53 arquivos e 883 casos atuais. Os 883 casos esperados,
+descobertos e executados conferem com o reporter completo, com uma tentativa por
+caso e sem falhas, retries, skips, flakies, cancelamentos ou timeouts. Os 1.036
+insumos classificados mantiveram os hashes. O reporter não classificou artefatos
+gerados nessa execução e manteve 54 entradas locais de `output/` fora da prova
+de integridade. A execução local não gerou comparação observacional de CI.
+
+O SHA-256 do patch testado foi
+`70b047f9f5bd3b10620651c32e8e5f0552b8624d488e83117095599ccd8243ea`.
+Este registro documental é posterior à suíte. A aprovação é local ao candidato
+e a CI obrigatória da PR permanece pendente para essas alterações.
