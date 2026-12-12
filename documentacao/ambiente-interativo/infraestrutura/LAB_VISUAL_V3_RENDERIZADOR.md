@@ -134,8 +134,12 @@ Cada posição já existe no DOM: a ordem de conclusão nunca determina a ordem 
 
 Nova renderização invalida a anterior. limpar/descartar resolvem o cliente como cancelado
 sem aguardar a conclusão nativa. Uma apresentação atrasada é liberada imediatamente.
-Enquanto um pedido antigo não termina, nova renderização não faz outro pedido: mantém figuras
-adiadas e botões de exibição desabilitados, liberando-os quando o pedido antigo terminar.
+Enquanto há um pedido pendente, inclusive de uma geração anterior, as figuras sem handle
+permanecem adiadas. Seus botões continuam focalizáveis com `aria-disabled="true"`.
+O manipulador recusa novas apresentações por teclado, clique e toque durante a espera.
+Os controles de figuras já exibidas continuam disponíveis para ocultação e liberam seu
+handle normalmente. Assim que o pedido termina, o renderizador atualiza o mesmo botão
+sem transferir foco, inclusive quando a pessoa já escolheu outro controle.
 Não há fila adicional ilimitada ou promessa de cancelamento físico. Se a API nativa nunca
 concluir, o slot pode permanecer ocupado; o serviço documenta a mesma limitação.
 
@@ -279,3 +283,29 @@ regressoes-comando.json, build.log, format.log, lint.log, diff.log e códigos de
 hashes-antes.json registra os nove arquivos e as evidências anteriores; a conferência
 posterior identifica os seis arquivos alterados por P3/P4. Logs históricos preservados.
 Esses resultados são direcionados: nova global do snapshot corrigido ainda NÃO iniciada.
+
+### Foco durante apresentação assíncrona — GOV.CONS.02-C.2
+
+Em Chromium com a resposta do serviço retida, desabilitar nativamente o botão em foco
+podia transferir o foco para o corpo da página. A reabilitação posterior do mesmo nó
+não recuperava o foco. A regressão falhou no código original nos casos Enter e Espaço.
+A correção mantém o botão focalizável, declara a indisponibilidade por `aria-disabled`
+e bloqueia uma nova apresentação enquanto houver um pedido pendente.
+
+As regressões verificam foco durante e após a espera, ativações repetidas, ocultação
+de outra figura e preservação do foco escolhido pela pessoa. Também exercitam fila e
+orçamento ocupados, nova tentativa e contagens de pedidos, pixels e liberações.
+Os contratos anteriores de rollback, descarte e isolamento por geração continuam
+cobertos. A API, a admissão operacional e os limites do serviço de imagens são os
+mesmos.
+
+Validação direcionada no Windows com Chromium real: 154/154 nos arquivos completos
+do renderizador, serviço de imagens, prévia e navegação, incluindo axe-core. Os logs
+locais da reprodução inicial e da rodada corrigida ficam em `tmp/gov-cons-02-c2/`.
+A global integral deste candidato passou em 12/12/2026 no Windows, com saída 0,
+1.815/1.815 Node e 883/883 Playwright. O manifesto, a descoberta e a execução
+conferem. O reporter está completo, sem falhas, retries, skips, flakies, interrupções
+ou timeouts. A verificação de estabilidade do reporter não detectou mudanças nos
+insumos acompanhados. A execução local não produziu comparação observacional de CI.
+As homologações anteriores conservam seus próprios escopos. Este registro documental
+foi acrescentado após a suíte.
