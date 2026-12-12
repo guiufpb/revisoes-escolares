@@ -360,6 +360,14 @@ test('[optins:callbacks] callbacks antigos não atravessam sessões', async ({ p
   await page.getByRole('button', { name: 'Ir', exact: true }).click();
   await page.keyboard.press('Escape');
   await page.locator('[data-resposta-gramatica]').fill('tentativa auxiliar');
+  await expect(page.locator('#gramatica-contador')).toHaveText('Questão 25 de 30');
+  const voltar = page.locator('#gramatica-voltar');
+  await expect(voltar).toBeEnabled();
+  await expect(voltar).toBeVisible();
+  // A captura usa innerText. Aguarde a navegação aparecer nessa mesma representação.
+  await expect
+    .poll(() => page.locator('#tela-gramatica-mariana').innerText())
+    .toContain('← Voltar');
   const before = await page.evaluate(() => ({
     text: document.querySelector('#tela-gramatica-mariana').innerText,
     storage: Object.fromEntries(Object.keys(localStorage).map((k) => [k, localStorage.getItem(k)])),
