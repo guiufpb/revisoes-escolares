@@ -48,7 +48,7 @@
   border-radius: 0.5rem;
   white-space: normal;
 }
-.lab-v3-renderizador button:disabled {
+.lab-v3-renderizador button[aria-disabled='true'] {
   cursor: wait;
   background: #ece8f2;
   color: #433b51;

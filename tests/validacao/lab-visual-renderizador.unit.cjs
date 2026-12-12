@@ -204,7 +204,7 @@ test('renderizar novamente durante await cancela a geração anterior sem parale
   assert.equal(nodes(e, 'img').length, 0);
   assert.equal(e.stats.ativos, 0);
   assert.equal(
-    nodes(e, 'button').some((b) => b.disabled),
+    nodes(e, 'button').some((b) => b.attrs['aria-disabled'] === 'true'),
     false
   );
   r.descartar();
